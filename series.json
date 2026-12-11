@@ -9,12 +9,36 @@
       "description": "One foggy November afternoon in Rotterdam: the skyline, the Erasmus Bridge and the harbour disappearing into the fog.",
       "cover": "dsc01921",
       "photos": [
-        ["dsc01533", "A tree-lined path covered in autumn leaves", "Autumn walk"],
-        ["dsc01790", "Rotterdam towers disappearing into fog over the river", "Skyline swallowed by fog"],
-        ["dsc01881", "Close-up of a bronze bust with a blurred street behind", "Bronze and bokeh"],
-        ["dsc01921", "The Erasmus Bridge fading into thick fog", "Erasmus Bridge in the fog"],
-        ["dsc01995", "Rotterdam harbour with cranes and towers fading into fog", "Hello darkness, my old friend"],
-        ["dsc02076", "A single bird in flight against a pale sky", "Do you think the bird saw me too?"]
+        [
+          "dsc01533",
+          "A tree-lined path covered in autumn leaves",
+          "Autumn walk"
+        ],
+        [
+          "dsc01790",
+          "Rotterdam towers disappearing into fog over the river",
+          "Skyline swallowed by fog"
+        ],
+        [
+          "dsc01881",
+          "Close-up of a bronze bust with a blurred street behind",
+          "Bronze and bokeh"
+        ],
+        [
+          "dsc01921",
+          "The Erasmus Bridge fading into thick fog",
+          "Erasmus Bridge in the fog"
+        ],
+        [
+          "dsc01995",
+          "Rotterdam harbour with cranes and towers fading into fog",
+          "Hello darkness, my old friend"
+        ],
+        [
+          "dsc02076",
+          "A single bird in flight against a pale sky",
+          "Do you think the bird saw me too?"
+        ]
       ]
     },
     {
@@ -25,23 +49,51 @@
       "description": "Tove Lo live on the Estrus tour, November 2026: three concert photos in blue, orange and red light.",
       "cover": "img_1720",
       "photos": [
-        ["img_1720", "Tove Lo performing on stage in warm orange light", "Finally it happened"],
-        ["img_1829", "Singer on stage in a single beam of blue light", "Blue"],
-        ["img_1850", "Performer on stage bathed in red light", "Red"]
+        [
+          "img_1720",
+          "Tove Lo performing on stage in warm orange light",
+          "Finally it happened"
+        ],
+        [
+          "img_1829",
+          "Singer on stage in a single beam of blue light",
+          "Blue"
+        ],
+        [
+          "img_1850",
+          "Performer on stage bathed in red light",
+          "Red"
+        ]
       ]
     },
     {
       "slug": "after-dark",
       "title": "After dark",
-      "meta": "Night · November 2026",
-      "intro": "One November evening, about forty minutes of walking after dark. Four frames in the order I took them.",
-      "description": "Night photography from one November evening: a lit tunnel, a lone figure under lamps, station clocks and a glowing walkway.",
+      "meta": "Night · Zurich · November 2026",
+      "intro": "One November evening in Zurich, Switzerland: about forty minutes of walking after dark. Four frames in the order I took them.",
+      "description": "Night photography from one November evening in Zurich, Switzerland: a lit tunnel, a lone figure under lamps, station clocks and a glowing walkway.",
       "cover": "dsc00619",
       "photos": [
-        ["dsc00444", "Arched tunnel lit by a few lights, leading into darkness", "What is on the other side?"],
-        ["dsc00498", "A lone figure walking under lamps in a dark passage", "Night time"],
-        ["dsc00508", "Two lit station clock faces against the night sky", "Station clocks"],
-        ["dsc00619", "A glowing arched walkway lit at night", "After dark"]
+        [
+          "dsc00444",
+          "Arched tunnel lit by a few lights, leading into darkness",
+          "What is on the other side?"
+        ],
+        [
+          "dsc00498",
+          "A lone figure walking under lamps in a dark passage",
+          "Night time"
+        ],
+        [
+          "dsc00508",
+          "Two lit station clock faces against the night sky",
+          "Station clocks"
+        ],
+        [
+          "dsc00619",
+          "A glowing arched walkway lit at night",
+          "After dark"
+        ]
       ]
     },
     {
@@ -52,11 +104,31 @@
       "description": "Street photography from one Saturday afternoon in Rotterdam: the waterfront, the Blaak market and the shopping streets.",
       "cover": "dsc09773",
       "photos": [
-        ["dsc09640", "Person sitting alone on a bench facing the water", "Must be feeling good!"],
-        ["dsc09773", "Shoppers at the Saturday market on Rotterdam Blaak", "Saturday Market, Rotterdam Blaak"],
-        ["dsc09833", "Bright pink flowers at a market stall", "Flowers, pretty like you"],
-        ["dsc09919", "People walking down a busy Rotterdam shopping street", "Streets of Rotterdam"],
-        ["dsc00039", "Close-up of a pigeon perched on a wooden rail", "I can confirm she had a crush on me"]
+        [
+          "dsc09640",
+          "Person sitting alone on a bench facing the water",
+          "Must be feeling good!"
+        ],
+        [
+          "dsc09773",
+          "Shoppers at the Saturday market on Rotterdam Blaak",
+          "Saturday Market, Rotterdam Blaak"
+        ],
+        [
+          "dsc09833",
+          "Bright pink flowers at a market stall",
+          "Flowers, pretty like you"
+        ],
+        [
+          "dsc09919",
+          "People walking down a busy Rotterdam shopping street",
+          "Streets of Rotterdam"
+        ],
+        [
+          "dsc00039",
+          "Close-up of a pigeon perched on a wooden rail",
+          "I can confirm she had a crush on me"
+        ]
       ]
     },
     {
@@ -67,12 +139,36 @@
       "description": "One day in Iceland in six photos: red roofs, still water, a road through the valley and a rainbow after the rain.",
       "cover": "dsc08349",
       "photos": [
-        ["dsc08296", "Red-roofed cabins under a deep blue sky in Iceland", "Red roofs"],
-        ["dsc08349", "Jagged mountains reflected in still water in Iceland", "Mirror"],
-        ["dsc08420", "A road curving through a green valley between mountains", "The road ahead"],
-        ["dsc08612", "Dark clouds over a wide green valley with a fence line in Iceland", "Another day, another wonderful nature"],
-        ["dsc08812", "Two hikers on a grassy ridge under a dramatic sky", "Time goes and memories stay"],
-        ["dsc08842", "A faint rainbow over moody grassland in Iceland", "After the rain"]
+        [
+          "dsc08296",
+          "Red-roofed cabins under a deep blue sky in Iceland",
+          "Red roofs"
+        ],
+        [
+          "dsc08349",
+          "Jagged mountains reflected in still water in Iceland",
+          "Mirror"
+        ],
+        [
+          "dsc08420",
+          "A road curving through a green valley between mountains",
+          "The road ahead"
+        ],
+        [
+          "dsc08612",
+          "Dark clouds over a wide green valley with a fence line in Iceland",
+          "Another day, another wonderful nature"
+        ],
+        [
+          "dsc08812",
+          "Two hikers on a grassy ridge under a dramatic sky",
+          "Time goes and memories stay"
+        ],
+        [
+          "dsc08842",
+          "A faint rainbow over moody grassland in Iceland",
+          "After the rain"
+        ]
       ]
     }
   ]
