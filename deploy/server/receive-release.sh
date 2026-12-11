@@ -33,7 +33,7 @@ case "${cmd:-}" in
     dir="$RELEASES/$(date -u +%Y%m%dT%H%M%SZ)-$arg"
     mkdir -p "$dir"
     trap 'rm -rf "$dir"' ERR
-    tar -xzf - -C "$dir" --no-same-owner --no-same-permissions
+    tar -xzf - -C "$dir" --no-same-owner --no-same-permissions --touch
     # Refuse anything that does not look like the built site.
     [[ -s "$dir/index.html" && -d "$dir/img" ]] || { echo "upload has no index.html or img/" >&2; exit 3; }
     if find "$dir" -type l | grep -q .; then echo "symlinks are not allowed in a release" >&2; exit 3; fi
