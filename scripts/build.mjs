@@ -157,10 +157,10 @@ function layout(list, photos) {
   return out.join('\n');
 }
 
-function seriesPage(s, next, photos, template) {
+function seriesPage(s, i, next, photos, template) {
   for (const [name] of s.photos) if (!photos[name]) throw new Error(`series ${s.slug}: unknown photo ${name}`);
   const fill = {
-    SLUG: s.slug, TITLE: esc(s.title), DESCRIPTION: esc(s.description), COVER: s.cover,
+    NUMBER: `No. ${String(i + 1).padStart(2, '0')}`, SLUG: s.slug, TITLE: esc(s.title), DESCRIPTION: esc(s.description), COVER: s.cover,
     META: esc(`${s.meta} · ${s.photos.length} photos`), INTRO: esc(s.intro),
     PHOTOS: layout(s.photos, photos),
     NEXT_SLUG: next.slug, NEXT_TITLE: esc(next.title), NEXT_COVER: next.cover,
@@ -171,11 +171,19 @@ function seriesPage(s, next, photos, template) {
   });
 }
 
-// The cards for <!-- series-cards --> on the homepage.
+// The series index on the homepage (<!-- series-cards -->): one row per series,
+// with its frames as a small contact-sheet strip.
 function seriesCards(list) {
-  return list.map((s) =>
-    `<a class="s-card" href="/series/${s.slug}/"><img data-photo="${s.cover}" sizes="(min-width: 1100px) 400px, (min-width: 761px) 50vw, 100vw" loading="lazy" decoding="async" alt=""><span><strong>${esc(s.title)}</strong><em>${esc(s.meta)} · ${s.photos.length} photos</em></span></a>`
-  ).join('\n        ');
+  return list.map((s, i) => {
+    const strip = s.photos.map(([name]) =>
+      `<img data-photo="${name}" sizes="150px" loading="lazy" decoding="async" alt="">`).join('');
+    return `<li><a href="/series/${s.slug}/">
+          <span class="no">${String(i + 1).padStart(2, '0')}</span>
+          <span class="t">${esc(s.title)}</span>
+          <span class="m">${esc(s.meta)} · ${s.photos.length} photos</span>
+          <span class="strip" aria-hidden="true">${strip}</span>
+        </a></li>`;
+  }).join('\n        ');
 }
 
 async function main() {
@@ -208,7 +216,7 @@ async function main() {
   const { series } = JSON.parse(await readFile(path.join(ROOT, 'series.json'), 'utf8'));
   const out = pages.map((rel) => [rel, readFileSync(path.join(SRC, rel), 'utf8').replace('<!-- series-cards -->', seriesCards(series))]);
   const template = readFileSync(path.join(SRC, '_partials', 'series-page.html'), 'utf8');
-  series.forEach((s, i) => out.push([`series/${s.slug}/index.html`, seriesPage(s, series[(i + 1) % series.length], photos, template)]));
+  series.forEach((s, i) => out.push([`series/${s.slug}/index.html`, seriesPage(s, i, series[(i + 1) % series.length], photos, template)]));
   for (const [rel, src] of out) {
     await mkdir(path.dirname(path.join(DIST, rel)), { recursive: true });
     await writeFile(path.join(DIST, rel), render(src, rel, photos));

@@ -23,9 +23,11 @@
 <main id="main">
   <header class="s-head">
     <div class="wrap">
-      <a class="back" href="/#series">← All series</a>
-      <h1>%TITLE%</h1>
-      <p class="s-meta">%META%</p>
+      <div>
+        <a class="back label" href="/#series">← Series index</a>
+        <h1>%TITLE%</h1>
+        <p class="label">%NUMBER% · %META%</p>
+      </div>
       <p class="s-intro">%INTRO%</p>
     </div>
   </header>
@@ -34,11 +36,11 @@
   </div>
   <section class="s-next" aria-label="What next">
     <div class="wrap">
-      <a class="card" href="/series/%NEXT_SLUG%/"><img data-photo="%NEXT_COVER%" sizes="(min-width: 761px) 50vw, 100vw" loading="lazy" decoding="async" alt=""><span>Next series: %NEXT_TITLE% →</span></a>
+      <a class="next" href="/series/%NEXT_SLUG%/"><img data-photo="%NEXT_COVER%" sizes="(min-width: 761px) 30vw, 100vw" loading="lazy" decoding="async" alt=""><span><span class="label">Next series</span><strong>%NEXT_TITLE% →</strong></span></a>
       <div class="s-cta">
-        <h2>Want photos like these?</h2>
-        <p>I shoot portraits, events and editorial work in and around Rotterdam.</p>
-        <a class="btn primary" href="/#hire">Tell me about your project</a>
+        <p class="label">Commissions</p>
+        <p>Portraits, events and editorial work in and around Rotterdam.</p>
+        <a class="btn" href="/#hire">Tell me about your project</a>
       </div>
     </div>
   </section>
