@@ -47,7 +47,7 @@
 
   /* series */
   #series{padding-bottom:0}
-  .series-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+  .series-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:40px}
   .s-card{position:relative;display:block;overflow:hidden;border-radius:4px;text-decoration:none;background:var(--bg-2)}
   .s-card img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .6s ease}
   .s-card:hover img{transform:scale(1.03)}
@@ -183,10 +183,9 @@
     <div class="wrap">
       <p class="eyebrow">Series</p>
       <h2>Stories, not just single frames.</h2>
-      <p class="sub">Each series is one day or one walk, shown in the order I took the photos.</p>
+      <p class="sub">Each series is one day, one walk or one show, in the order I took the photos.</p>
       <div class="series-cards">
-        <a class="s-card" href="/series/rotterdam-fog/"><img data-photo="dsc01921" sizes="(min-width: 761px) 50vw, 100vw" loading="lazy" decoding="async" alt=""><span><strong>Rotterdam in fog</strong><em>Street · November 2026 · 6 photos</em></span></a>
-        <a class="s-card" href="/series/iceland/"><img data-photo="dsc08349" sizes="(min-width: 761px) 50vw, 100vw" loading="lazy" decoding="async" alt=""><span><strong>Iceland</strong><em>Travel · September 2026 · 6 photos</em></span></a>
+        <!-- series-cards -->
       </div>
     </div>
   </section>

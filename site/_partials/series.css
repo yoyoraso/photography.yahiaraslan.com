@@ -33,3 +33,7 @@ header.nav{background:rgba(20,17,15,.88);backdrop-filter:blur(10px);border-color
   .seq .pair{grid-template-columns:1fr}
   .s-next .wrap{grid-template-columns:1fr}
 }
+
+/* Portraits: never taller than the screen. */
+.seq .narrow img{width:auto;max-height:85vh;margin:0 auto}
+.seq .narrow figcaption{justify-content:center}

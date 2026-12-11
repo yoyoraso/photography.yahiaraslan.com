@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%TITLE% — Yahia Raslan, photographer</title>
+<meta name="description" content="%DESCRIPTION%">
+<link rel="canonical" href="{{SITE_URL}}/series/%SLUG%/">
+<meta property="og:title" content="%TITLE% — Yahia Raslan">
+<meta property="og:description" content="%DESCRIPTION%">
+<meta property="og:url" content="{{SITE_URL}}/series/%SLUG%/">
+<meta property="og:image" content="{{SITE_URL}}/img/%COVER%-1600.jpg">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<!-- include head.html -->
+<style>
+<!-- include base.css -->
+<!-- include series.css -->
+</style>
+</head>
+<body>
+<!-- include nav.html -->
+<main id="main">
+  <header class="s-head">
+    <div class="wrap">
+      <a class="back" href="/#series">← All series</a>
+      <h1>%TITLE%</h1>
+      <p class="s-meta">%META%</p>
+      <p class="s-intro">%INTRO%</p>
+    </div>
+  </header>
+  <div class="wrap seq">
+%PHOTOS%
+  </div>
+  <section class="s-next" aria-label="What next">
+    <div class="wrap">
+      <a class="card" href="/series/%NEXT_SLUG%/"><img data-photo="%NEXT_COVER%" sizes="(min-width: 761px) 50vw, 100vw" loading="lazy" decoding="async" alt=""><span>Next series: %NEXT_TITLE% →</span></a>
+      <div class="s-cta">
+        <h2>Want photos like these?</h2>
+        <p>I shoot portraits, events and editorial work in and around Rotterdam.</p>
+        <a class="btn primary" href="/#hire">Tell me about your project</a>
+      </div>
+    </div>
+  </section>
+</main>
+<!-- include footer.html -->
+</body>
+</html>

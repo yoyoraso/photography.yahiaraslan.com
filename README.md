@@ -1,6 +1,6 @@
 # photography.yahiaraslan.com
 
-Portfolio site for my street, travel, night and concert photography. It's one static page that is built, deployed and rolled back by GitHub Actions to a hardened Ubuntu server.
+Portfolio site for my street, travel, night and concert photography. It's a static site that is built, deployed and rolled back by GitHub Actions to a hardened Ubuntu server.
 
 **Live:** https://photography.yahiaraslan.com
 
@@ -37,6 +37,8 @@ Add a photo by putting a 2560 px JPEG in `images/` and referencing it in `site/i
 ```
 
 The build fails if a referenced photo is missing.
+
+Series pages (`/series/<slug>/`) are generated from `series.json`: title, intro and photos in shooting order. The homepage cards come from the same file. Add an entry there to add a series.
 
 ## Operations
 

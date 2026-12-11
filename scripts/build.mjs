@@ -2,7 +2,8 @@
 //
 // - Copies site/ to dist/.
 // - Turns each master photo in images/ into AVIF + JPEG at several widths.
-// - Expands every <img data-photo="name" ...> in index.html into a <picture>
+// - Renders site/*.html and one page per entry in series.json.
+// - Expands every <img data-photo="name" ...> into a <picture>
 //   with srcset/sizes and the real width/height of the master.
 // - Writes the 1200x630 share image, sitemap.xml and the legacy -lg/-md JPEGs
 //   that old links and social previews still point to.
@@ -122,6 +123,61 @@ function render(html, rel, photos) {
   return html;
 }
 
+// ---- Series pages, generated from series.json -------------------------------
+const SIZES = {
+  full: '(min-width: 1148px) 1100px, calc(100vw - 48px)',
+  narrow: '(min-width: 608px) 560px, calc(100vw - 48px)',
+  pair: '(min-width: 1148px) 530px, (min-width: 761px) calc(50vw - 44px), calc(100vw - 48px)',
+};
+const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+// Lay photos out as: one alone, then two side by side, and so on. A pair is only
+// made of two photos with the same orientation; a lone portrait gets a narrow column.
+function layout(list, photos) {
+  const tall = (n) => photos[n].height > photos[n].width;
+  const fig = (i, size, first) => {
+    const [name, alt, cap] = list[i];
+    const load = first ? 'fetchpriority="high"' : 'loading="lazy"';
+    return `<figure><img data-photo="${name}" sizes="${SIZES[size]}" ${load} decoding="async" alt="${esc(alt)}"><figcaption><span class="n">${String(i + 1).padStart(2, '0')}</span>${esc(cap)}</figcaption></figure>`;
+  };
+  const out = [];
+  let i = 0, wantPair = false;
+  while (i < list.length) {
+    const a = list[i][0], b = list[i + 1]?.[0];
+    if (wantPair && b && tall(a) === tall(b)) {
+      out.push(`    <div class="pair">\n      ${fig(i, 'pair')}\n      ${fig(i + 1, 'pair')}\n    </div>`);
+      i += 2;
+    } else {
+      const size = tall(a) ? 'narrow' : 'full';
+      out.push(`    <div class="${size}">${fig(i, size, i === 0)}</div>`);
+      i += 1;
+    }
+    wantPair = !wantPair;
+  }
+  return out.join('\n');
+}
+
+function seriesPage(s, next, photos, template) {
+  for (const [name] of s.photos) if (!photos[name]) throw new Error(`series ${s.slug}: unknown photo ${name}`);
+  const fill = {
+    SLUG: s.slug, TITLE: esc(s.title), DESCRIPTION: esc(s.description), COVER: s.cover,
+    META: esc(`${s.meta} · ${s.photos.length} photos`), INTRO: esc(s.intro),
+    PHOTOS: layout(s.photos, photos),
+    NEXT_SLUG: next.slug, NEXT_TITLE: esc(next.title), NEXT_COVER: next.cover,
+  };
+  return template.replace(/%([A-Z_]+)%/g, (m, k) => {
+    if (!(k in fill)) throw new Error(`series template: unknown %${k}%`);
+    return fill[k];
+  });
+}
+
+// The cards for <!-- series-cards --> on the homepage.
+function seriesCards(list) {
+  return list.map((s) =>
+    `<a class="s-card" href="/series/${s.slug}/"><img data-photo="${s.cover}" sizes="(min-width: 1100px) 400px, (min-width: 761px) 50vw, 100vw" loading="lazy" decoding="async" alt=""><span><strong>${esc(s.title)}</strong><em>${esc(s.meta)} · ${s.photos.length} photos</em></span></a>`
+  ).join('\n        ');
+}
+
 async function main() {
   const started = Date.now();
   // dist/img is kept between local builds so unchanged photos are not re-encoded.
@@ -148,12 +204,16 @@ async function main() {
     .jpeg({ ...JPEG, quality: 82 })
     .toFile(path.join(IMG_OUT, 'og.jpg'));
 
-  // 4. Pages
-  for (const rel of pages) {
-    const html = render(await readFile(path.join(SRC, rel), 'utf8'), rel, photos);
+  // 4. Pages: the ones in site/, then one per series in series.json
+  const { series } = JSON.parse(await readFile(path.join(ROOT, 'series.json'), 'utf8'));
+  const out = pages.map((rel) => [rel, readFileSync(path.join(SRC, rel), 'utf8').replace('<!-- series-cards -->', seriesCards(series))]);
+  const template = readFileSync(path.join(SRC, '_partials', 'series-page.html'), 'utf8');
+  series.forEach((s, i) => out.push([`series/${s.slug}/index.html`, seriesPage(s, series[(i + 1) % series.length], photos, template)]));
+  for (const [rel, src] of out) {
     await mkdir(path.dirname(path.join(DIST, rel)), { recursive: true });
-    await writeFile(path.join(DIST, rel), html);
+    await writeFile(path.join(DIST, rel), render(src, rel, photos));
   }
+  pages.splice(0, pages.length, ...out.map(([rel]) => rel));
 
   // 5. sitemap.xml: index.html -> /, series/x/index.html -> /series/x/
   const today = new Date().toISOString().slice(0, 10);
