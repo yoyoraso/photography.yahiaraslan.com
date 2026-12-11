@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yahia Raslan — Photographer in Rotterdam</title>
+<meta name="description" content="Street, travel, nature and concert photography by Yahia Raslan, based in Rotterdam. Available for portraits, events and editorial work.">
+<meta property="og:title" content="Yahia Raslan — Photographer in Rotterdam">
+<meta property="og:description" content="Street, travel, nature and concert photography. Available for hire.">
+<meta property="og:image" content="https://photography.yahiaraslan.com/img/dsc08812-lg.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#14110f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314110f'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23d9a066' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#14110f; --bg-2:#1c1815; --ink:#efe7dd; --muted:#a69a8c; --line:#2e2823;
+    --accent:#d9a066; --accent-ink:#1a1209;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+
+  /* nav */
+  header.nav{position:fixed;inset:0 0 auto 0;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+  header.nav.scrolled{background:rgba(20,17,15,.88);backdrop-filter:blur(10px);border-color:var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{font-family:var(--serif);font-size:20px;text-decoration:none;letter-spacing:.01em}
+  .brand span{color:var(--accent)}
+  .nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+  .nav ul a{text-decoration:none;color:var(--muted)}
+  .nav ul a:hover{color:var(--ink)}
+  .nav .cta{color:var(--accent)!important}
+
+  /* hero */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,17,15,.35) 0%,rgba(20,17,15,0) 35%,rgba(20,17,15,.85) 100%)}
+  .hero .wrap{position:relative;z-index:1;padding-bottom:9vh;width:100%}
+  .eyebrow{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+  .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,8vw,104px);line-height:.98;margin:0 0 20px;letter-spacing:-.01em}
+  .hero p.lede{max-width:520px;color:#d8cec2;font-size:18px;margin:0 0 30px}
+  .btns{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;text-decoration:none;font-size:15px;font-weight:600;letter-spacing:.02em;transition:transform .15s,background .2s,color .2s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.primary{background:var(--accent);color:var(--accent-ink)}
+  .btn.primary:hover{background:#e6b27d}
+  .btn.ghost{border:1px solid rgba(239,231,221,.4)}
+  .btn.ghost:hover{border-color:var(--ink)}
+  .btn svg{width:18px;height:18px}
+
+  section{padding:110px 0}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.5vw,54px);line-height:1.05;margin:0 0 14px;letter-spacing:-.005em}
+  .sub{color:var(--muted);max-width:560px;margin:0}
+
+  /* work */
+  .work-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+  .filters{display:flex;gap:8px;flex-wrap:wrap}
+  .filters button{background:none;border:1px solid var(--line);color:var(--muted);padding:8px 16px;border-radius:999px;font:500 14px var(--sans);cursor:pointer;transition:all .2s}
+  .filters button:hover{color:var(--ink);border-color:#4a4038}
+  .filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .grid{columns:3 340px;column-gap:16px}
+  .grid figure{margin:0 0 16px;break-inside:avoid;position:relative;cursor:zoom-in;overflow:hidden;border-radius:4px;background:var(--bg-2)}
+  .grid figure.hide{display:none}
+  .grid img{width:100%;height:auto;transition:transform .6s ease,filter .4s}
+  .grid figure:hover img{transform:scale(1.03)}
+  .grid figcaption{position:absolute;inset:auto 0 0 0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(10,8,7,.85));font-size:14px;opacity:0;transform:translateY(6px);transition:all .3s}
+  .grid figcaption small{display:block;color:var(--accent);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:2px}
+  .grid figure:hover figcaption,.grid figure:focus-visible figcaption{opacity:1;transform:none}
+  .grid figure:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .more{margin-top:36px;text-align:center}
+  .more a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+  .more a:hover{color:var(--ink);border-color:var(--ink)}
+
+  /* about */
+  #about{background:var(--bg-2)}
+  .about{display:grid;grid-template-columns:5fr 6fr;gap:72px;align-items:center}
+  .about img{border-radius:4px;aspect-ratio:4/5;object-fit:cover;width:100%}
+  .about p{color:#cfc5b9;font-size:17px}
+  .facts{display:flex;gap:40px;margin-top:32px;padding-top:28px;border-top:1px solid var(--line)}
+  .facts div{font-size:13px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+  .facts strong{display:block;font-family:var(--serif);font-weight:400;font-size:24px;color:var(--ink);letter-spacing:0;text-transform:none}
+
+  /* hire */
+  .services{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:48px 0 56px}
+  .card{border:1px solid var(--line);border-radius:6px;padding:28px 24px;background:linear-gradient(180deg,#1a1613,#15120f)}
+  .card .num{font-family:var(--serif);color:var(--accent);font-size:15px}
+  .card h3{font-family:var(--serif);font-weight:400;font-size:24px;margin:10px 0 8px}
+  .card p{color:var(--muted);font-size:15px;margin:0}
+  .hire-cta{position:relative;border-radius:8px;overflow:hidden;padding:72px 56px;display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+  .hire-cta img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%}
+  .hire-cta::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,17,15,.92) 0%,rgba(20,17,15,.6) 60%,rgba(20,17,15,.35) 100%);z-index:1}
+  .hire-cta > div{position:relative;z-index:2}
+  .hire-cta h2{margin-bottom:10px}
+  .hire-cta p{color:#d8cec2;margin:0;max-width:480px}
+
+  footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer a{text-decoration:none}
+  footer a:hover{color:var(--ink)}
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;z-index:50;background:rgba(10,8,7,.96);display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px}
+  .lb.open{display:flex}
+  .lb img{max-width:100%;max-height:calc(100vh - 120px);object-fit:contain;border-radius:2px}
+  .lb .cap{margin-top:16px;color:#cfc5b9;font-size:15px;text-align:center;min-height:24px}
+  .lb button{position:absolute;background:rgba(255,255,255,.06);border:0;color:var(--ink);width:52px;height:52px;border-radius:50%;cursor:pointer;font-size:24px;line-height:1;display:grid;place-items:center}
+  .lb button:hover{background:rgba(255,255,255,.14)}
+  .lb .close{top:20px;right:20px}
+  .lb .prev{left:20px;top:50%;transform:translateY(-50%)}
+  .lb .next{right:20px;top:50%;transform:translateY(-50%)}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:960px){
+    .services{grid-template-columns:repeat(2,1fr)}
+    .about{grid-template-columns:1fr;gap:40px}
+    .about img{aspect-ratio:3/2}
+  }
+  @media (max-width:640px){
+    .nav ul li:not(:last-child){display:none}
+    section{padding:80px 0}
+    .services{grid-template-columns:1fr}
+    .hire-cta{padding:48px 28px}
+    .facts{gap:24px}
+    .lb .prev,.lb .next{top:auto;bottom:20px;transform:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Yahia <span>Raslan</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#hire" class="cta">Hire me</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="padding:0">
+    <img src="/img/dsc08812-lg.jpg" alt="Two hikers standing on a grassy ridge under a stormy sky in Iceland" fetchpriority="high">
+    <div class="wrap">
+      <p class="eyebrow">Photographer · Rotterdam</p>
+      <h1>Quiet moments,<br>caught in passing.</h1>
+      <p class="lede">Street, travel, night and concert photography with warm light and a lot of mood. Based in Rotterdam, happy to travel.</p>
+      <div class="btns">
+        <a class="btn primary" href="#hire">Hire me</a>
+        <a class="btn ghost" href="#work">See the work</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="work-head reveal">
+        <div>
+          <p class="eyebrow">Selected work</p>
+          <h2>Portfolio</h2>
+        </div>
+        <div class="filters" role="group" aria-label="Filter photos">
+          <button aria-pressed="true" data-f="all">All</button>
+          <button aria-pressed="false" data-f="street">Street</button>
+          <button aria-pressed="false" data-f="travel">Travel &amp; nature</button>
+          <button aria-pressed="false" data-f="night">Night</button>
+          <button aria-pressed="false" data-f="events">Concerts</button>
+        </div>
+      </div>
+
+      <div class="grid" id="grid">
+        <figure tabindex="0" data-cat="travel" data-lg="/img/dsc08349-lg.jpg"><img src="/img/dsc08349-md.jpg" width="1200" height="800" loading="lazy" alt="Jagged mountains reflected in still water in Iceland"><figcaption><small>Iceland</small>Mirror</figcaption></figure>
+        <figure tabindex="0" data-cat="street" data-lg="/img/dsc09773-lg.jpg"><img src="/img/dsc09773-md.jpg" width="800" height="1200" loading="lazy" alt="Shoppers at the Saturday market on Rotterdam Blaak"><figcaption><small>Street</small>Saturday Market, Rotterdam Blaak</figcaption></figure>
+        <figure tabindex="0" data-cat="events" data-lg="/img/img_1829-lg.jpg"><img src="/img/img_1829-md.jpg" width="900" height="1200" loading="lazy" alt="Singer on stage in a single beam of blue light"><figcaption><small>Concert</small>Tove Lo, Estrus tour</figcaption></figure>
+        <figure tabindex="0" data-cat="street" data-lg="/img/dsc01921-lg.jpg"><img src="/img/dsc01921-md.jpg" width="1200" height="800" loading="lazy" alt="The Erasmus Bridge fading into thick fog"><figcaption><small>Rotterdam</small>Erasmus Bridge in the fog</figcaption></figure>
+        <figure tabindex="0" data-cat="street" data-lg="/img/dsc00039-lg.jpg"><img src="/img/dsc00039-md.jpg" width="800" height="1200" loading="lazy" alt="Close-up of a pigeon perched on a wooden rail"><figcaption><small>Street</small>I can confirm she had a crush on me</figcaption></figure>
+        <figure tabindex="0" data-cat="travel" data-lg="/img/dsc08812-lg.jpg"><img src="/img/dsc08812-md.jpg" width="1200" height="800" loading="lazy" alt="Two hikers on a grassy ridge under a dramatic sky"><figcaption><small>Iceland</small>Time goes and memories stay</figcaption></figure>
+        <figure tabindex="0" data-cat="night" data-lg="/img/dsc00619-lg.jpg"><img src="/img/dsc00619-md.jpg" width="1200" height="800" loading="lazy" alt="A glowing arched walkway lit at night"><figcaption><small>Night</small>After dark</figcaption></figure>
+        <figure tabindex="0" data-cat="street" data-lg="/img/dsc01790-lg.jpg"><img src="/img/dsc01790-md.jpg" width="1200" height="800" loading="lazy" alt="Rotterdam towers disappearing into fog over the river"><figcaption><small>Rotterdam</small>Skyline swallowed by fog</figcaption></figure>
+        <figure tabindex="0" data-cat="events" data-lg="/img/img_1720-lg.jpg"><img src="/img/img_1720-md.jpg" width="900" height="1200" loading="lazy" alt="Tove Lo performing on stage in warm orange light"><figcaption><small>Concert</small>Finally it happened</figcaption></figure>
+        <figure tabindex="0" data-cat="travel" data-lg="/img/dsc08296-lg.jpg"><img src="/img/dsc08296-md.jpg" width="1200" height="800" loading="lazy" alt="Red-roofed cabins under a deep blue sky in Iceland"><figcaption><small>Iceland</small>Red roofs</figcaption></figure>
+        <figure tabindex="0" data-cat="night" data-lg="/img/dsc00444-lg.jpg"><img src="/img/dsc00444-md.jpg" width="800" height="1200" loading="lazy" alt="Arched tunnel lit by a few lights, leading into darkness"><figcaption><small>Night</small>What is on the other side?</figcaption></figure>
+        <figure tabindex="0" data-cat="street" data-lg="/img/dsc01881-lg.jpg"><img src="/img/dsc01881-md.jpg" width="1200" height="800" loading="lazy" alt="Close-up of a bronze bust with a blurred street behind"><figcaption><small>Rotterdam</small>Bronze and bokeh</figcaption></figure>
+        <figure tabindex="0" data-cat="street" data-lg="/img/dsc09833-lg.jpg"><img src="/img/dsc09833-md.jpg" width="1200" height="800" loading="lazy" alt="Bright pink flowers at a market stall"><figcaption><small>Market</small>Flowers, pretty like you</figcaption></figure>
+        <figure tabindex="0" data-cat="travel" data-lg="/img/dsc08420-lg.jpg"><img src="/img/dsc08420-md.jpg" width="1200" height="800" loading="lazy" alt="A road curving through a green valley between mountains"><figcaption><small>Iceland</small>The road ahead</figcaption></figure>
+        <figure tabindex="0" data-cat="night" data-lg="/img/dsc00508-lg.jpg"><img src="/img/dsc00508-md.jpg" width="1200" height="800" loading="lazy" alt="Two lit station clock faces against the night sky"><figcaption><small>Night</small>Station clocks</figcaption></figure>
+        <figure tabindex="0" data-cat="street" data-lg="/img/dsc09919-lg.jpg"><img src="/img/dsc09919-md.jpg" width="800" height="1200" loading="lazy" alt="People walking down a busy Rotterdam shopping street"><figcaption><small>Street</small>Streets of Rotterdam</figcaption></figure>
+        <figure tabindex="0" data-cat="travel" data-lg="/img/dsc08842-lg.jpg"><img src="/img/dsc08842-md.jpg" width="1200" height="800" loading="lazy" alt="A faint rainbow over moody grassland in Iceland"><figcaption><small>Iceland</small>After the rain</figcaption></figure>
+        <figure tabindex="0" data-cat="events" data-lg="/img/img_1850-lg.jpg"><img src="/img/img_1850-md.jpg" width="675" height="1200" loading="lazy" alt="Performer on stage bathed in red light"><figcaption><small>Concert</small>Red</figcaption></figure>
+        <figure tabindex="0" data-cat="street" data-lg="/img/dsc01995-lg.jpg"><img src="/img/dsc01995-md.jpg" width="1200" height="800" loading="lazy" alt="Rotterdam harbour with cranes and towers fading into fog"><figcaption><small>Rotterdam</small>Hello darkness, my old friend</figcaption></figure>
+        <figure tabindex="0" data-cat="street" data-lg="/img/dsc09640-lg.jpg"><img src="/img/dsc09640-md.jpg" width="1200" height="800" loading="lazy" alt="Person sitting alone on a bench facing the water"><figcaption><small>Rotterdam</small>Must be feeling good!</figcaption></figure>
+        <figure tabindex="0" data-cat="night" data-lg="/img/dsc00498-lg.jpg"><img src="/img/dsc00498-md.jpg" width="1200" height="800" loading="lazy" alt="A lone figure walking under lamps in a dark passage"><figcaption><small>Night</small>Night time</figcaption></figure>
+        <figure tabindex="0" data-cat="travel" data-lg="/img/dsc08612-lg.jpg"><img src="/img/dsc08612-md.jpg" width="1200" height="800" loading="lazy" alt="Dark clouds over a wide green valley with a fence line in Iceland"><figcaption><small>Iceland</small>Another day, another wonderful nature</figcaption></figure>
+        <figure tabindex="0" data-cat="travel" data-lg="/img/dsc01533-lg.jpg"><img src="/img/dsc01533-md.jpg" width="1200" height="800" loading="lazy" alt="A tree-lined path covered in autumn leaves"><figcaption><small>Rotterdam</small>Autumn walk</figcaption></figure>
+        <figure tabindex="0" data-cat="travel" data-lg="/img/dsc02076-lg.jpg"><img src="/img/dsc02076-md.jpg" width="1200" height="800" loading="lazy" alt="A single bird in flight against a pale sky"><figcaption><small>Nature</small>Do you think the bird saw me too?</figcaption></figure>
+      </div>
+
+      <p class="more reveal"><a href="https://www.instagram.com/yayas_photo/" target="_blank" rel="noopener">More on Instagram — @yayas_photo →</a></p>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <img class="reveal" src="/img/dsc09919-md.jpg" width="800" height="1200" loading="lazy" alt="Rotterdam street scene">
+      <div class="reveal">
+        <p class="eyebrow">About</p>
+        <h2>Hi, I'm Yahia.</h2>
+        <p>I'm a photographer based in Rotterdam. I shoot what catches my eye: people at the Saturday market on Blaak, the Erasmus Bridge disappearing into the fog, Icelandic mountains mirrored in still water, city lights after dark, and the energy of a live show.</p>
+        <p>I like natural light, warm tones and frames that feel like a memory more than a postcard. Whatever the job, I try to stay unobtrusive and catch the moment as it really happened.</p>
+        <div class="facts">
+          <div><strong>Rotterdam</strong>Home base</div>
+          <div><strong>NL &amp; abroad</strong>Available</div>
+          <div><strong>English</strong>Language</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hire">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">Hire me</p>
+        <h2>Let's make something together.</h2>
+        <p class="sub">Need photos with character? I'm available for shoots in and around Rotterdam, and I'm happy to travel.</p>
+      </div>
+      <div class="services">
+        <div class="card reveal"><div class="num">01</div><h3>Portraits</h3><p>Relaxed, natural-light portraits for personal use, profiles and creatives.</p></div>
+        <div class="card reveal"><div class="num">02</div><h3>Events &amp; concerts</h3><p>Gigs, parties and launches. Candid, atmospheric coverage that captures the energy.</p></div>
+        <div class="card reveal"><div class="num">03</div><h3>Street &amp; editorial</h3><p>City stories and lifestyle imagery for brands, blogs and publications.</p></div>
+        <div class="card reveal"><div class="num">04</div><h3>Travel</h3><p>Landscape and travel work for tourism, hospitality and print.</p></div>
+      </div>
+      <div class="hire-cta reveal">
+        <img src="/img/dsc09640-lg.jpg" alt="" loading="lazy">
+        <div>
+          <h2>Tell me about your project.</h2>
+          <p>Send me a message on Instagram with what you have in mind, the date and the location, and I'll get back to you with ideas and a quote.</p>
+        </div>
+        <div>
+          <a class="btn primary" href="https://ig.me/m/yayas_photo" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+            Message me on Instagram
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="y">2026</span> Yahia Raslan. All photos are my own; please ask before using them.</span>
+    <a href="https://www.instagram.com/yayas_photo/" target="_blank" rel="noopener">Instagram @yayas_photo</a>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="close" aria-label="Close">×</button>
+  <button class="prev" aria-label="Previous photo">‹</button>
+  <img alt="">
+  <div class="cap"></div>
+  <button class="next" aria-label="Next photo">›</button>
+</div>
+
+<script>
+(function(){
+  document.getElementById('y').textContent = new Date().getFullYear();
+
+  var nav = document.getElementById('nav');
+  function onScroll(){ nav.classList.toggle('scrolled', window.scrollY > 40); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // reveal on scroll
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  }, {rootMargin:'0px 0px -8% 0px'}) : null;
+  document.querySelectorAll('.reveal').forEach(function(el){ io ? io.observe(el) : el.classList.add('in'); });
+
+  // filters
+  var figs = Array.prototype.slice.call(document.querySelectorAll('#grid figure'));
+  document.querySelectorAll('.filters button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.filters button').forEach(function(x){ x.setAttribute('aria-pressed', x===b); });
+      var f = b.dataset.f;
+      figs.forEach(function(fg){ fg.classList.toggle('hide', f!=='all' && fg.dataset.cat!==f); });
+    });
+  });
+
+  // lightbox
+  var lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('.cap'), cur = 0, last = null;
+  function visible(){ return figs.filter(function(f){ return !f.classList.contains('hide'); }); }
+  function show(i){
+    var v = visible(); cur = (i + v.length) % v.length; var f = v[cur];
+    lbImg.src = f.dataset.lg; lbImg.alt = f.querySelector('img').alt;
+    lbCap.textContent = f.querySelector('figcaption').lastChild.textContent;
+  }
+  function open(f){ last = f; show(visible().indexOf(f)); lb.classList.add('open'); document.body.style.overflow='hidden'; lb.querySelector('.close').focus(); }
+  function close(){ lb.classList.remove('open'); document.body.style.overflow=''; if(last) last.focus(); }
+  figs.forEach(function(f){
+    f.addEventListener('click', function(){ open(f); });
+    f.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(f);} });
+  });
+  lb.querySelector('.close').addEventListener('click', close);
+  lb.querySelector('.prev').addEventListener('click', function(){ show(cur-1); });
+  lb.querySelector('.next').addEventListener('click', function(){ show(cur+1); });
+  lb.addEventListener('click', function(e){ if(e.target===lb) close(); });
+  document.addEventListener('keydown', function(e){
+    if(!lb.classList.contains('open')) return;
+    if(e.key==='Escape') close(); else if(e.key==='ArrowLeft') show(cur-1); else if(e.key==='ArrowRight') show(cur+1);
+  });
+  var sx = null;
+  lb.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, {passive:true});
+  lb.addEventListener('touchend', function(e){ if(sx===null) return; var dx = e.changedTouches[0].clientX - sx; if(Math.abs(dx)>50) show(cur + (dx<0?1:-1)); sx=null; });
+})();
+</script>
+</body>
+</html>
