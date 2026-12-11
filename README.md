@@ -9,17 +9,18 @@ Portfolio site for my street, travel, night and concert photography. It's a stat
 ```
 images/*.jpg ─┐                          ┌─ AVIF + JPEG at 480/960/1600/2400 px
 site/         ├─ npm run build ─ dist/ ──┤─ <picture> with srcset, sizes, real width/height
-              │                          ├─ 1200×630 share image, sitemap.xml
-              │                          └─ legacy -lg/-md names for old links
-              │
-push to main ─┴─ GitHub Actions: build ─ tar over SSH ─ deploy user (forced command)
-                                                       ├─ releases/<time>-<sha>/
-                                                       ├─ atomic symlink switch
-                                                       └─ smoke test, auto-rollback
+series.json ──┘                          ├─ one page per series, 1200×630 share image, sitemap.xml
+                                         └─ legacy -lg/-md names for old links
+
+npm run deploy ─ build ─ tar over SSH ─ deploy user (forced command)
+                                        ├─ releases/<time>-<sha>/
+                                        ├─ atomic symlink switch
+                                        └─ smoke test, auto-rollback
 ```
 
 - **Images:** `scripts/build.mjs` uses [sharp](https://sharp.pixelplumbing.com/) to turn each 2560 px master into responsive AVIF and JPEG files. On a phone this cut the first screen from 1.1 MB to 0.2 MB, and the whole page from 4.1 MB to 1.1 MB.
-- **Deploys:** the deploy key can run one command and nothing else: `command=` together with `restrict` in `authorized_keys` gives no shell, no forwarding and no pty. Each release unpacks into its own folder. The site switches over by renaming a symlink, so visitors never see a half-uploaded site. The last five releases are kept.
+- **Deploys:** `scripts/deploy.sh` only deploys committed work. The deploy key can run one command and nothing else: `command=` together with `restrict` in `authorized_keys` gives no shell, no forwarding and no pty. Each release unpacks into its own folder. The site switches over by renaming a symlink, so visitors never see a half-uploaded site. Every page in the sitemap is checked after the switch, and a failed check rolls back. The last five releases are kept.
+- **CI:** GitHub Actions only checks that each push and pull request builds; it does not deploy.
 - **Server:** key-only SSH, fail2ban, UFW (22/80/443), nginx with HSTS, a strict CSP and Let's Encrypt.
 
 ## Working on it
@@ -42,16 +43,19 @@ Series pages (`/series/<slug>/`) are generated from `series.json`: title, intro 
 
 ## Operations
 
+Put the server and key in `.deploy.env` (git-ignored):
+
+```bash
+DEPLOY_HOST=<server>
+DEPLOY_KEY=<path to the deploy private key>
+```
+
 | Task | Command |
 |---|---|
-| Deploy | push to `main` |
-| Roll back | `ssh deploy@<host> rollback` |
-| See releases | `ssh deploy@<host> status` |
+| Deploy | `npm run deploy` |
+| Roll back | `bash scripts/deploy.sh rollback` |
+| See releases | `bash scripts/deploy.sh status` |
 | First-time server setup | `sudo bash deploy/server/bootstrap.sh "<deploy public key>"` |
-
-GitHub settings the workflow needs:
-- **Secrets:** `DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS`
-- **Variables:** `DEPLOY_HOST`, `CONTACT_EMAIL`
 
 The nginx site config lives in `deploy/nginx/photography.conf`.
 

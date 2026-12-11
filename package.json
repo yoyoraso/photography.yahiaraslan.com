@@ -6,7 +6,8 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "node scripts/build.mjs",
-    "serve": "python -m http.server 4173 -d dist"
+    "serve": "python -m http.server 4173 -d dist",
+    "deploy": "bash scripts/deploy.sh"
   },
   "keywords": [],
   "author": "",
