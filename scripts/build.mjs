@@ -10,7 +10,7 @@
 // Usage: node scripts/build.mjs        (CONTACT_EMAIL and SITE_URL may be set)
 
 import { mkdir, readdir, readFile, writeFile, copyFile, stat } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
@@ -84,29 +84,24 @@ function pictureFor(tag, photo) {
   );
 }
 
-async function main() {
-  const started = Date.now();
-  // dist/img is kept between local builds so unchanged photos are not re-encoded.
-  await mkdir(IMG_OUT, { recursive: true });
-
-  // 1. Static files
-  for (const f of await readdir(SRC, { withFileTypes: true })) {
-    if (f.isFile() && f.name !== 'index.html') await copyFile(path.join(SRC, f.name), path.join(DIST, f.name));
+// All files under dir, as forward-slash paths relative to it.
+async function walk(dir, base = dir) {
+  const out = [];
+  for (const e of await readdir(dir, { withFileTypes: true })) {
+    const full = path.join(dir, e.name);
+    if (e.isDirectory()) out.push(...(await walk(full, base)));
+    else out.push(path.relative(base, full).split(path.sep).join('/'));
   }
+  return out;
+}
 
-  // 2. Photos
-  const names = (await readdir(IMAGES)).filter((f) => f.endsWith('.jpg')).map((f) => f.slice(0, -4)).sort();
-  const photos = {};
-  for (const n of names) photos[n] = await buildPhoto(n);
-
-  // 3. Share image (1200x630)
-  await sharp(path.join(IMAGES, `${OG_PHOTO}.jpg`))
-    .resize(1200, 630, { fit: 'cover', position: 'attention' })
-    .jpeg({ ...JPEG, quality: 82 })
-    .toFile(path.join(IMG_OUT, 'og.jpg'));
-
-  // 4. HTML
-  let html = await readFile(path.join(SRC, 'index.html'), 'utf8');
+// Turn a source page into the published one: partials, photos, placeholders.
+function render(html, rel, photos) {
+  html = html.replace(/<!--\s*include\s+([\w.-]+)\s*-->/g, (m, name) => {
+    const f = path.join(SRC, '_partials', name);
+    if (!existsSync(f)) throw new Error(`${rel}: missing partial _partials/${name}`);
+    return readFileSync(f, 'utf8').trim();
+  });
   const missing = [];
   html = html.replace(/<img\b[^>]*\sdata-photo="([^"]+)"[^>]*>/g, (tag, name) => {
     const p = photos[name];
@@ -120,21 +115,62 @@ async function main() {
     const s = (ext) => p.widths.map((w) => `/img/${name}-${w}.${ext} ${w}w`).join(', ');
     return ` data-avif="${s('avif')}" data-jpg="${s('jpg')}" data-w="${p.width}" data-h="${p.height}"`;
   });
-  if (missing.length) throw new Error(`index.html references unknown photos: ${[...new Set(missing)].join(', ')}`);
+  if (missing.length) throw new Error(`${rel} references unknown photos: ${[...new Set(missing)].join(', ')}`);
+  if (/\sdata-(photo|full)="/.test(html)) throw new Error(`${rel} has a data-photo/data-full the build did not convert`);
   html = html.replaceAll('{{CONTACT_EMAIL}}', CONTACT_EMAIL).replaceAll('{{SITE_URL}}', SITE_URL);
-  if (/\{\{[A-Z_]+\}\}/.test(html)) throw new Error('index.html still has an unreplaced {{PLACEHOLDER}}');
-  await writeFile(path.join(DIST, 'index.html'), html);
+  if (/\{\{[A-Z_]+\}\}/.test(html)) throw new Error(`${rel} still has an unreplaced {{PLACEHOLDER}}`);
+  return html;
+}
 
-  // 5. sitemap.xml
+async function main() {
+  const started = Date.now();
+  // dist/img is kept between local builds so unchanged photos are not re-encoded.
+  await mkdir(IMG_OUT, { recursive: true });
+
+  // 1. Walk site/: pages (*.html) are rendered below, everything else is copied.
+  //    Files in site/_partials/ are only used through <!-- include name -->.
+  const pages = [];
+  for (const rel of await walk(SRC)) {
+    if (rel.startsWith('_partials/')) continue;
+    if (rel.endsWith('.html')) { pages.push(rel); continue; }
+    await mkdir(path.dirname(path.join(DIST, rel)), { recursive: true });
+    await copyFile(path.join(SRC, rel), path.join(DIST, rel));
+  }
+
+  // 2. Photos
+  const names = (await readdir(IMAGES)).filter((f) => f.endsWith('.jpg')).map((f) => f.slice(0, -4)).sort();
+  const photos = {};
+  for (const n of names) photos[n] = await buildPhoto(n);
+
+  // 3. Share image (1200x630)
+  await sharp(path.join(IMAGES, `${OG_PHOTO}.jpg`))
+    .resize(1200, 630, { fit: 'cover', position: 'attention' })
+    .jpeg({ ...JPEG, quality: 82 })
+    .toFile(path.join(IMG_OUT, 'og.jpg'));
+
+  // 4. Pages
+  for (const rel of pages) {
+    const html = render(await readFile(path.join(SRC, rel), 'utf8'), rel, photos);
+    await mkdir(path.dirname(path.join(DIST, rel)), { recursive: true });
+    await writeFile(path.join(DIST, rel), html);
+  }
+
+  // 5. sitemap.xml: index.html -> /, series/x/index.html -> /series/x/
   const today = new Date().toISOString().slice(0, 10);
+  const urls = pages.filter((r) => !r.startsWith('404')).sort()
+    .map((r) => `${SITE_URL}/${r.replace(/index\.html$/, '')}`);
   await writeFile(
     path.join(DIST, 'sitemap.xml'),
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-      `  <url><loc>${SITE_URL}/</loc><lastmod>${today}</lastmod></url>\n</urlset>\n`
+    `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+` +
+      urls.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>
+`).join('') + `</urlset>
+`
   );
 
   const files = await readdir(IMG_OUT);
-  console.log(`Built ${names.length} photos -> ${files.length} image files in ${((Date.now() - started) / 1000).toFixed(1)}s`);
+  console.log(`Built ${pages.length} pages, ${names.length} photos -> ${files.length} image files in ${((Date.now() - started) / 1000).toFixed(1)}s`);
 }
 
 main().catch((e) => { console.error(e.message || e); process.exit(1); });

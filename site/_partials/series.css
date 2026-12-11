@@ -1,0 +1,35 @@
+/* Series pages: one story per page, photos given room to breathe. */
+header.nav{background:rgba(20,17,15,.88);backdrop-filter:blur(10px);border-color:var(--line)}
+.s-head{padding:150px 0 70px}
+.s-head .wrap{max-width:860px}
+.s-head h1{font-family:var(--serif);font-weight:400;font-size:clamp(42px,7vw,88px);line-height:1;margin:0 0 18px;letter-spacing:-.01em}
+.s-meta{color:var(--muted);font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 28px}
+.s-intro{font-size:19px;line-height:1.7;color:#d8cec2;max-width:62ch;margin:0}
+.back{display:inline-block;margin-bottom:28px;color:var(--muted);text-decoration:none;font-size:14px}
+.back:hover{color:var(--ink)}
+
+.seq{display:flex;flex-direction:column;gap:clamp(56px,9vw,120px);padding-bottom:110px}
+.seq figure{margin:0}
+.seq img{width:100%;border-radius:2px;background:var(--bg-2)}
+.seq figcaption{display:flex;gap:14px;align-items:baseline;margin-top:14px;font-size:15px;color:#cfc5b9}
+.seq figcaption .n{font-size:12px;letter-spacing:.14em;color:var(--accent);font-variant-numeric:tabular-nums}
+.seq .full{max-width:1100px;margin:0 auto;width:100%}
+.seq .narrow{max-width:560px;margin:0 auto;width:100%}
+.seq .pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,40px);max-width:1100px;margin:0 auto;width:100%;align-items:end}
+
+.s-next{border-top:1px solid var(--line);padding:80px 0}
+.s-next .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.s-next a.card{display:block;text-decoration:none;position:relative;overflow:hidden;border-radius:4px}
+.s-next a.card img{aspect-ratio:3/2;object-fit:cover;width:100%;transition:transform .6s ease}
+.s-next a.card:hover img{transform:scale(1.03)}
+.s-next a.card span{position:absolute;inset:auto 0 0 0;padding:48px 20px 18px;background:linear-gradient(transparent,rgba(10,8,7,.85));font-family:var(--serif);font-size:26px}
+.s-next a.card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.s-cta h2{font-size:clamp(28px,3.5vw,40px)}
+.s-cta p{color:var(--muted);margin:0 0 24px;max-width:46ch}
+
+@media (max-width:760px){
+  .s-head{padding:120px 0 48px}
+  .s-intro{font-size:17px}
+  .seq .pair{grid-template-columns:1fr}
+  .s-next .wrap{grid-template-columns:1fr}
+}

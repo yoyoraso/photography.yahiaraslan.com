@@ -31,54 +31,31 @@
   "sameAs": ["https://www.instagram.com/yayas_photo/"]
 }
 </script>
-<meta name="theme-color" content="#14110f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314110f'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23d9a066' stroke-width='3'/%3E%3C/svg%3E">
+<!-- include head.html -->
 <style>
-  :root{
-    --bg:#14110f; --bg-2:#1c1815; --ink:#efe7dd; --muted:#a69a8c; --line:#2e2823;
-    --accent:#d9a066; --accent-ink:#1a1209;
-    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
-    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
-  a{color:inherit}
-  img{display:block;max-width:100%;height:auto}
-  picture{display:contents}
-  .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
-
-  /* nav */
-  header.nav{position:fixed;inset:0 0 auto 0;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-  header.nav.scrolled{background:rgba(20,17,15,.88);backdrop-filter:blur(10px);border-color:var(--line)}
-  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-  .brand{font-family:var(--serif);font-size:20px;text-decoration:none;letter-spacing:.01em}
-  .brand span{color:var(--accent)}
-  .nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
-  .nav ul a{text-decoration:none;color:var(--muted)}
-  .nav ul a:hover{color:var(--ink)}
-  .nav .cta{color:var(--accent)!important}
+<!-- include base.css -->
 
   /* hero */
   .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
   .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
   .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,17,15,.35) 0%,rgba(20,17,15,0) 35%,rgba(20,17,15,.85) 100%)}
   .hero .wrap{position:relative;z-index:1;padding-bottom:9vh;width:100%}
-  .eyebrow{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
   .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,8vw,104px);line-height:.98;margin:0 0 20px;letter-spacing:-.01em}
   .hero p.lede{max-width:520px;color:#d8cec2;font-size:18px;margin:0 0 30px}
-  .btns{display:flex;gap:14px;flex-wrap:wrap}
-  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;text-decoration:none;font-size:15px;font-weight:600;letter-spacing:.02em;transition:transform .15s,background .2s,color .2s}
-  .btn:hover{transform:translateY(-1px)}
-  .btn.primary{background:var(--accent);color:var(--accent-ink)}
-  .btn.primary:hover{background:#e6b27d}
-  .btn.ghost{border:1px solid rgba(239,231,221,.4)}
-  .btn.ghost:hover{border-color:var(--ink)}
-  .btn svg{width:18px;height:18px}
 
   section{padding:110px 0}
-  h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.5vw,54px);line-height:1.05;margin:0 0 14px;letter-spacing:-.005em}
-  .sub{color:var(--muted);max-width:560px;margin:0}
+
+  /* series */
+  #series{padding-bottom:0}
+  .series-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+  .s-card{position:relative;display:block;overflow:hidden;border-radius:4px;text-decoration:none;background:var(--bg-2)}
+  .s-card img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .6s ease}
+  .s-card:hover img{transform:scale(1.03)}
+  .s-card span{position:absolute;inset:auto 0 0 0;padding:60px 22px 20px;background:linear-gradient(transparent,rgba(10,8,7,.88));display:flex;flex-direction:column;gap:4px}
+  .s-card strong{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1}
+  .s-card em{font-style:normal;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#cfc5b9}
+  .s-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  @media (max-width:760px){.series-cards{grid-template-columns:1fr}}
 
   /* work */
   .work-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:40px}
@@ -148,12 +125,8 @@
   .inquiry .note{font-size:13px;color:var(--muted);margin:10px 0 0}
   .inquiry .status{font-size:14px;color:var(--ink);margin:12px 0 0;min-height:1px}
   .inquiry .status a{color:var(--accent)}
-  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-  footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:14px}
-  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  footer a{text-decoration:none}
-  footer a:hover{color:var(--ink)}
+
 
   /* lightbox */
   .lb{position:fixed;inset:0;z-index:50;background:rgba(10,8,7,.96);display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px}
@@ -170,9 +143,6 @@
   .lb .prev{left:20px;top:50%;transform:translateY(-50%)}
   .lb .next{right:20px;top:50%;transform:translateY(-50%)}
 
-  /* Only hide content for the fade-in once the script is running. */
-  .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
-  .js .reveal.in{opacity:1;transform:none}
 
   @media (max-width:960px){
     .services{grid-template-columns:repeat(2,1fr)}
@@ -189,23 +159,11 @@
     .facts{gap:24px}
     .lb .prev,.lb .next{top:auto;bottom:20px;transform:none}
   }
-  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation-duration:1.5s!important}.js .reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
-<header class="nav" id="nav">
-  <div class="wrap">
-    <a class="brand" href="#top">Yahia <span>Raslan</span></a>
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="#work">Work</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#hire" class="cta">Hire me</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
+<!-- include nav.html -->
 
 <main id="top">
   <section class="hero" style="padding:0">
@@ -217,6 +175,18 @@
       <div class="btns">
         <a class="btn primary" href="#hire">Hire me</a>
         <a class="btn ghost" href="#work">See the work</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="series">
+    <div class="wrap">
+      <p class="eyebrow">Series</p>
+      <h2>Stories, not just single frames.</h2>
+      <p class="sub">Each series is one day or one walk, shown in the order I took the photos.</p>
+      <div class="series-cards">
+        <a class="s-card" href="/series/rotterdam-fog/"><img data-photo="dsc01921" sizes="(min-width: 761px) 50vw, 100vw" loading="lazy" decoding="async" alt=""><span><strong>Rotterdam in fog</strong><em>Street · November 2026 · 6 photos</em></span></a>
+        <a class="s-card" href="/series/iceland/"><img data-photo="dsc08349" sizes="(min-width: 761px) 50vw, 100vw" loading="lazy" decoding="async" alt=""><span><strong>Iceland</strong><em>Travel · September 2026 · 6 photos</em></span></a>
       </div>
     </div>
   </section>
@@ -375,12 +345,7 @@
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>© <span id="y">2026</span> Yahia Raslan. All photos are my own; please ask before using them.</span>
-    <a href="https://www.instagram.com/yayas_photo/" target="_blank" rel="noopener">Instagram @yayas_photo</a>
-  </div>
-</footer>
+<!-- include footer.html -->
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
   <button class="close" type="button" aria-label="Close">×</button>
