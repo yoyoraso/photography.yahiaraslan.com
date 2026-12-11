@@ -1,14 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className='js'</script>
 <title>Yahia Raslan — Photographer in Rotterdam</title>
 <meta name="description" content="Street, travel, nature and concert photography by Yahia Raslan, based in Rotterdam. Available for portraits, events and editorial work.">
+<link rel="canonical" href="{{SITE_URL}}/">
 <meta property="og:title" content="Yahia Raslan — Photographer in Rotterdam">
 <meta property="og:description" content="Street, travel, nature and concert photography. Available for hire.">
-<meta property="og:image" content="https://photography.yahiaraslan.com/img/dsc08812-lg.jpg">
+<meta property="og:url" content="{{SITE_URL}}/">
+<meta property="og:image" content="{{SITE_URL}}/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two hikers on a grassy ridge under a stormy sky in Iceland">
 <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Yahia Raslan Photography",
+  "description": "Street, travel, night and concert photography. Portraits, events and editorial work in and around Rotterdam.",
+  "url": "{{SITE_URL}}/",
+  "image": "{{SITE_URL}}/img/og.jpg",
+  "email": "{{CONTACT_EMAIL}}",
+  "address": {"@type": "PostalAddress", "addressLocality": "Rotterdam", "addressCountry": "NL"},
+  "areaServed": ["Rotterdam", "Netherlands"],
+  "founder": {"@type": "Person", "name": "Yahia Raslan", "jobTitle": "Photographer"},
+  "sameAs": ["https://www.instagram.com/yayas_photo/"]
+}
+</script>
 <meta name="theme-color" content="#14110f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314110f'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23d9a066' stroke-width='3'/%3E%3C/svg%3E">
 <style>
@@ -22,7 +44,8 @@
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
   a{color:inherit}
-  img{display:block;max-width:100%}
+  img{display:block;max-width:100%;height:auto}
+  picture{display:contents}
   .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
 
   /* nav */
@@ -64,14 +87,17 @@
   .filters button:hover{color:var(--ink);border-color:#4a4038}
   .filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
   .grid{columns:3 340px;column-gap:16px}
-  .grid figure{margin:0 0 16px;break-inside:avoid;position:relative;cursor:zoom-in;overflow:hidden;border-radius:4px;background:var(--bg-2)}
+  .grid figure{margin:0 0 16px;break-inside:avoid;position:relative;border-radius:4px;background:var(--bg-2)}
   .grid figure.hide{display:none}
+  .grid .open{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden;border-radius:4px}
+  .grid .open:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   .grid img{width:100%;height:auto;transition:transform .6s ease,filter .4s}
   .grid figure:hover img{transform:scale(1.03)}
-  .grid figcaption{position:absolute;inset:auto 0 0 0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(10,8,7,.85));font-size:14px;opacity:0;transform:translateY(6px);transition:all .3s}
+  .grid figcaption{position:absolute;inset:auto 0 0 0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(10,8,7,.85));font-size:14px;opacity:0;transform:translateY(6px);transition:all .3s;pointer-events:none;border-radius:0 0 4px 4px}
   .grid figcaption small{display:block;color:var(--accent);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:2px}
-  .grid figure:hover figcaption,.grid figure:focus-visible figcaption{opacity:1;transform:none}
-  .grid figure:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .grid figure:hover figcaption,.grid figure:focus-within figcaption{opacity:1;transform:none}
+  /* Touch screens have no hover: always show the caption there. */
+  @media (hover:none){.grid figcaption{opacity:1;transform:none;padding-top:28px}}
   .more{margin-top:36px;text-align:center}
   .more a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
   .more a:hover{color:var(--ink);border-color:var(--ink)}
@@ -97,6 +123,32 @@
   .hire-cta > div{position:relative;z-index:2}
   .hire-cta h2{margin-bottom:10px}
   .hire-cta p{color:#d8cec2;margin:0;max-width:480px}
+  .hire-cta{align-items:flex-start}
+  .hire-cta .intro{flex:1 1 320px}
+  .alt-contact{margin-top:28px;display:flex;flex-direction:column;gap:10px;font-size:15px}
+  .alt-contact a{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+  .alt-contact a:hover{color:var(--accent)}
+  .alt-contact svg{width:18px;height:18px;flex:none}
+
+  /* inquiry form */
+  .inquiry{flex:1 1 440px;max-width:560px;background:rgba(20,17,15,.82);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:8px;padding:28px}
+  .inquiry .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+  .field label{font-size:13px;color:var(--muted);letter-spacing:.04em}
+  .field label .opt{color:#7d7266}
+  .field input,.field select,.field textarea{font:15px/1.4 var(--sans);color:var(--ink);background:var(--bg);border:1px solid #3a322b;border-radius:6px;padding:11px 12px;width:100%}
+  .field textarea{min-height:110px;resize:vertical}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+  .field input:user-invalid,.field textarea:user-invalid,.field select:user-invalid{border-color:#e07a5f}
+  .field .err{font-size:13px;color:#f0a58f;display:none}
+  .field input:user-invalid ~ .err,.field textarea:user-invalid ~ .err,.field select:user-invalid ~ .err{display:block}
+  .tried .field :invalid{border-color:#e07a5f}
+  .tried .field :invalid ~ .err{display:block}
+  .inquiry .btn{border:0;cursor:pointer;font-family:var(--sans);width:100%;justify-content:center;margin-top:6px}
+  .inquiry .note{font-size:13px;color:var(--muted);margin:10px 0 0}
+  .inquiry .status{font-size:14px;color:var(--ink);margin:12px 0 0;min-height:1px}
+  .inquiry .status a{color:var(--accent)}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
   footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:14px}
   footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -106,16 +158,21 @@
   /* lightbox */
   .lb{position:fixed;inset:0;z-index:50;background:rgba(10,8,7,.96);display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px}
   .lb.open{display:flex}
-  .lb img{max-width:100%;max-height:calc(100vh - 120px);object-fit:contain;border-radius:2px}
+  .lb img{max-width:100%;max-height:calc(100vh - 120px);width:auto;height:auto;object-fit:contain;border-radius:2px;transition:opacity .25s}
+  .lb.loading img{opacity:.35}
+  .lb.loading::after{content:"";position:absolute;top:50%;left:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border:3px solid rgba(239,231,221,.25);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
   .lb .cap{margin-top:16px;color:#cfc5b9;font-size:15px;text-align:center;min-height:24px}
+  .lb .count{color:var(--muted);font-size:13px;margin-left:10px}
   .lb button{position:absolute;background:rgba(255,255,255,.06);border:0;color:var(--ink);width:52px;height:52px;border-radius:50%;cursor:pointer;font-size:24px;line-height:1;display:grid;place-items:center}
   .lb button:hover{background:rgba(255,255,255,.14)}
   .lb .close{top:20px;right:20px}
   .lb .prev{left:20px;top:50%;transform:translateY(-50%)}
   .lb .next{right:20px;top:50%;transform:translateY(-50%)}
 
-  .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
-  .reveal.in{opacity:1;transform:none}
+  /* Only hide content for the fade-in once the script is running. */
+  .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+  .js .reveal.in{opacity:1;transform:none}
 
   @media (max-width:960px){
     .services{grid-template-columns:repeat(2,1fr)}
@@ -126,11 +183,13 @@
     .nav ul li:not(:last-child){display:none}
     section{padding:80px 0}
     .services{grid-template-columns:1fr}
-    .hire-cta{padding:48px 28px}
+    .hire-cta{padding:40px 20px}
+    .inquiry{padding:20px}
+    .inquiry .row{grid-template-columns:1fr;gap:0}
     .facts{gap:24px}
     .lb .prev,.lb .next{top:auto;bottom:20px;transform:none}
   }
-  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation-duration:1.5s!important}.js .reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -150,7 +209,7 @@
 
 <main id="top">
   <section class="hero" style="padding:0">
-    <img src="/img/dsc08812-lg.jpg" alt="Two hikers standing on a grassy ridge under a stormy sky in Iceland" fetchpriority="high">
+    <img data-photo="dsc08812" sizes="100vw" fetchpriority="high" alt="Two hikers standing on a grassy ridge under a stormy sky in Iceland">
     <div class="wrap">
       <p class="eyebrow">Photographer · Rotterdam</p>
       <h1>Quiet moments,<br>caught in passing.</h1>
@@ -179,30 +238,30 @@
       </div>
 
       <div class="grid" id="grid">
-        <figure tabindex="0" data-cat="travel" data-lg="/img/dsc08349-lg.jpg"><img src="/img/dsc08349-md.jpg" width="1200" height="800" loading="lazy" alt="Jagged mountains reflected in still water in Iceland"><figcaption><small>Iceland</small>Mirror</figcaption></figure>
-        <figure tabindex="0" data-cat="street" data-lg="/img/dsc09773-lg.jpg"><img src="/img/dsc09773-md.jpg" width="800" height="1200" loading="lazy" alt="Shoppers at the Saturday market on Rotterdam Blaak"><figcaption><small>Street</small>Saturday Market, Rotterdam Blaak</figcaption></figure>
-        <figure tabindex="0" data-cat="events" data-lg="/img/img_1829-lg.jpg"><img src="/img/img_1829-md.jpg" width="900" height="1200" loading="lazy" alt="Singer on stage in a single beam of blue light"><figcaption><small>Concert</small>Tove Lo, Estrus tour</figcaption></figure>
-        <figure tabindex="0" data-cat="street" data-lg="/img/dsc01921-lg.jpg"><img src="/img/dsc01921-md.jpg" width="1200" height="800" loading="lazy" alt="The Erasmus Bridge fading into thick fog"><figcaption><small>Rotterdam</small>Erasmus Bridge in the fog</figcaption></figure>
-        <figure tabindex="0" data-cat="street" data-lg="/img/dsc00039-lg.jpg"><img src="/img/dsc00039-md.jpg" width="800" height="1200" loading="lazy" alt="Close-up of a pigeon perched on a wooden rail"><figcaption><small>Street</small>I can confirm she had a crush on me</figcaption></figure>
-        <figure tabindex="0" data-cat="travel" data-lg="/img/dsc08812-lg.jpg"><img src="/img/dsc08812-md.jpg" width="1200" height="800" loading="lazy" alt="Two hikers on a grassy ridge under a dramatic sky"><figcaption><small>Iceland</small>Time goes and memories stay</figcaption></figure>
-        <figure tabindex="0" data-cat="night" data-lg="/img/dsc00619-lg.jpg"><img src="/img/dsc00619-md.jpg" width="1200" height="800" loading="lazy" alt="A glowing arched walkway lit at night"><figcaption><small>Night</small>After dark</figcaption></figure>
-        <figure tabindex="0" data-cat="street" data-lg="/img/dsc01790-lg.jpg"><img src="/img/dsc01790-md.jpg" width="1200" height="800" loading="lazy" alt="Rotterdam towers disappearing into fog over the river"><figcaption><small>Rotterdam</small>Skyline swallowed by fog</figcaption></figure>
-        <figure tabindex="0" data-cat="events" data-lg="/img/img_1720-lg.jpg"><img src="/img/img_1720-md.jpg" width="900" height="1200" loading="lazy" alt="Tove Lo performing on stage in warm orange light"><figcaption><small>Concert</small>Finally it happened</figcaption></figure>
-        <figure tabindex="0" data-cat="travel" data-lg="/img/dsc08296-lg.jpg"><img src="/img/dsc08296-md.jpg" width="1200" height="800" loading="lazy" alt="Red-roofed cabins under a deep blue sky in Iceland"><figcaption><small>Iceland</small>Red roofs</figcaption></figure>
-        <figure tabindex="0" data-cat="night" data-lg="/img/dsc00444-lg.jpg"><img src="/img/dsc00444-md.jpg" width="800" height="1200" loading="lazy" alt="Arched tunnel lit by a few lights, leading into darkness"><figcaption><small>Night</small>What is on the other side?</figcaption></figure>
-        <figure tabindex="0" data-cat="street" data-lg="/img/dsc01881-lg.jpg"><img src="/img/dsc01881-md.jpg" width="1200" height="800" loading="lazy" alt="Close-up of a bronze bust with a blurred street behind"><figcaption><small>Rotterdam</small>Bronze and bokeh</figcaption></figure>
-        <figure tabindex="0" data-cat="street" data-lg="/img/dsc09833-lg.jpg"><img src="/img/dsc09833-md.jpg" width="1200" height="800" loading="lazy" alt="Bright pink flowers at a market stall"><figcaption><small>Market</small>Flowers, pretty like you</figcaption></figure>
-        <figure tabindex="0" data-cat="travel" data-lg="/img/dsc08420-lg.jpg"><img src="/img/dsc08420-md.jpg" width="1200" height="800" loading="lazy" alt="A road curving through a green valley between mountains"><figcaption><small>Iceland</small>The road ahead</figcaption></figure>
-        <figure tabindex="0" data-cat="night" data-lg="/img/dsc00508-lg.jpg"><img src="/img/dsc00508-md.jpg" width="1200" height="800" loading="lazy" alt="Two lit station clock faces against the night sky"><figcaption><small>Night</small>Station clocks</figcaption></figure>
-        <figure tabindex="0" data-cat="street" data-lg="/img/dsc09919-lg.jpg"><img src="/img/dsc09919-md.jpg" width="800" height="1200" loading="lazy" alt="People walking down a busy Rotterdam shopping street"><figcaption><small>Street</small>Streets of Rotterdam</figcaption></figure>
-        <figure tabindex="0" data-cat="travel" data-lg="/img/dsc08842-lg.jpg"><img src="/img/dsc08842-md.jpg" width="1200" height="800" loading="lazy" alt="A faint rainbow over moody grassland in Iceland"><figcaption><small>Iceland</small>After the rain</figcaption></figure>
-        <figure tabindex="0" data-cat="events" data-lg="/img/img_1850-lg.jpg"><img src="/img/img_1850-md.jpg" width="675" height="1200" loading="lazy" alt="Performer on stage bathed in red light"><figcaption><small>Concert</small>Red</figcaption></figure>
-        <figure tabindex="0" data-cat="street" data-lg="/img/dsc01995-lg.jpg"><img src="/img/dsc01995-md.jpg" width="1200" height="800" loading="lazy" alt="Rotterdam harbour with cranes and towers fading into fog"><figcaption><small>Rotterdam</small>Hello darkness, my old friend</figcaption></figure>
-        <figure tabindex="0" data-cat="street" data-lg="/img/dsc09640-lg.jpg"><img src="/img/dsc09640-md.jpg" width="1200" height="800" loading="lazy" alt="Person sitting alone on a bench facing the water"><figcaption><small>Rotterdam</small>Must be feeling good!</figcaption></figure>
-        <figure tabindex="0" data-cat="night" data-lg="/img/dsc00498-lg.jpg"><img src="/img/dsc00498-md.jpg" width="1200" height="800" loading="lazy" alt="A lone figure walking under lamps in a dark passage"><figcaption><small>Night</small>Night time</figcaption></figure>
-        <figure tabindex="0" data-cat="travel" data-lg="/img/dsc08612-lg.jpg"><img src="/img/dsc08612-md.jpg" width="1200" height="800" loading="lazy" alt="Dark clouds over a wide green valley with a fence line in Iceland"><figcaption><small>Iceland</small>Another day, another wonderful nature</figcaption></figure>
-        <figure tabindex="0" data-cat="travel" data-lg="/img/dsc01533-lg.jpg"><img src="/img/dsc01533-md.jpg" width="1200" height="800" loading="lazy" alt="A tree-lined path covered in autumn leaves"><figcaption><small>Rotterdam</small>Autumn walk</figcaption></figure>
-        <figure tabindex="0" data-cat="travel" data-lg="/img/dsc02076-lg.jpg"><img src="/img/dsc02076-md.jpg" width="1200" height="800" loading="lazy" alt="A single bird in flight against a pale sky"><figcaption><small>Nature</small>Do you think the bird saw me too?</figcaption></figure>
+        <figure data-cat="travel"><button class="open" type="button" aria-haspopup="dialog" data-full="dsc08349"><img data-photo="dsc08349" sizes="(min-width: 1100px) 390px, (min-width: 728px) calc(50vw - 32px), calc(100vw - 48px)" loading="lazy" decoding="async" alt="Jagged mountains reflected in still water in Iceland"></button><figcaption><small>Iceland</small>Mirror</figcaption></figure>
+        <figure data-cat="street"><button class="open" type="button" aria-haspopup="dialog" data-full="dsc09773"><img data-photo="dsc09773" sizes="(min-width: 1100px) 390px, (min-width: 728px) calc(50vw - 32px), calc(100vw - 48px)" loading="lazy" decoding="async" alt="Shoppers at the Saturday market on Rotterdam Blaak"></button><figcaption><small>Street</small>Saturday Market, Rotterdam Blaak</figcaption></figure>
+        <figure data-cat="events"><button class="open" type="button" aria-haspopup="dialog" data-full="img_1829"><img data-photo="img_1829" sizes="(min-width: 1100px) 390px, (min-width: 728px) calc(50vw - 32px), calc(100vw - 48px)" loading="lazy" decoding="async" alt="Singer on stage in a single beam of blue light"></button><figcaption><small>Concert</small>Tove Lo, Estrus tour</figcaption></figure>
+        <figure data-cat="street"><button class="open" type="button" aria-haspopup="dialog" data-full="dsc01921"><img data-photo="dsc01921" sizes="(min-width: 1100px) 390px, (min-width: 728px) calc(50vw - 32px), calc(100vw - 48px)" loading="lazy" decoding="async" alt="The Erasmus Bridge fading into thick fog"></button><figcaption><small>Rotterdam</small>Erasmus Bridge in the fog</figcaption></figure>
+        <figure data-cat="street"><button class="open" type="button" aria-haspopup="dialog" data-full="dsc00039"><img data-photo="dsc00039" sizes="(min-width: 1100px) 390px, (min-width: 728px) calc(50vw - 32px), calc(100vw - 48px)" loading="lazy" decoding="async" alt="Close-up of a pigeon perched on a wooden rail"></button><figcaption><small>Street</small>I can confirm she had a crush on me</figcaption></figure>
+        <figure data-cat="travel"><button class="open" type="button" aria-haspopup="dialog" data-full="dsc08812"><img data-photo="dsc08812" sizes="(min-width: 1100px) 390px, (min-width: 728px) calc(50vw - 32px), calc(100vw - 48px)" loading="lazy" decoding="async" alt="Two hikers on a grassy ridge under a dramatic sky"></button><figcaption><small>Iceland</small>Time goes and memories stay</figcaption></figure>
+        <figure data-cat="night"><button class="open" type="button" aria-haspopup="dialog" data-full="dsc00619"><img data-photo="dsc00619" sizes="(min-width: 1100px) 390px, (min-width: 728px) calc(50vw - 32px), calc(100vw - 48px)" loading="lazy" decoding="async" alt="A glowing arched walkway lit at night"></button><figcaption><small>Night</small>After dark</figcaption></figure>
+        <figure data-cat="street"><button class="open" type="button" aria-haspopup="dialog" data-full="dsc01790"><img data-photo="dsc01790" sizes="(min-width: 1100px) 390px, (min-width: 728px) calc(50vw - 32px), calc(100vw - 48px)" loading="lazy" decoding="async" alt="Rotterdam towers disappearing into fog over the river"></button><figcaption><small>Rotterdam</small>Skyline swallowed by fog</figcaption></figure>
+        <figure data-cat="events"><button class="open" type="button" aria-haspopup="dialog" data-full="img_1720"><img data-photo="img_1720" sizes="(min-width: 1100px) 390px, (min-width: 728px) calc(50vw - 32px), calc(100vw - 48px)" loading="lazy" decoding="async" alt="Tove Lo performing on stage in warm orange light"></button><figcaption><small>Concert</small>Finally it happened</figcaption></figure>
+        <figure data-cat="travel"><button class="open" type="button" aria-haspopup="dialog" data-full="dsc08296"><img data-photo="dsc08296" sizes="(min-width: 1100px) 390px, (min-width: 728px) calc(50vw - 32px), calc(100vw - 48px)" loading="lazy" decoding="async" alt="Red-roofed cabins under a deep blue sky in Iceland"></button><figcaption><small>Iceland</small>Red roofs</figcaption></figure>
+        <figure data-cat="night"><button class="open" type="button" aria-haspopup="dialog" data-full="dsc00444"><img data-photo="dsc00444" sizes="(min-width: 1100px) 390px, (min-width: 728px) calc(50vw - 32px), calc(100vw - 48px)" loading="lazy" decoding="async" alt="Arched tunnel lit by a few lights, leading into darkness"></button><figcaption><small>Night</small>What is on the other side?</figcaption></figure>
+        <figure data-cat="street"><button class="open" type="button" aria-haspopup="dialog" data-full="dsc01881"><img data-photo="dsc01881" sizes="(min-width: 1100px) 390px, (min-width: 728px) calc(50vw - 32px), calc(100vw - 48px)" loading="lazy" decoding="async" alt="Close-up of a bronze bust with a blurred street behind"></button><figcaption><small>Rotterdam</small>Bronze and bokeh</figcaption></figure>
+        <figure data-cat="street"><button class="open" type="button" aria-haspopup="dialog" data-full="dsc09833"><img data-photo="dsc09833" sizes="(min-width: 1100px) 390px, (min-width: 728px) calc(50vw - 32px), calc(100vw - 48px)" loading="lazy" decoding="async" alt="Bright pink flowers at a market stall"></button><figcaption><small>Market</small>Flowers, pretty like you</figcaption></figure>
+        <figure data-cat="travel"><button class="open" type="button" aria-haspopup="dialog" data-full="dsc08420"><img data-photo="dsc08420" sizes="(min-width: 1100px) 390px, (min-width: 728px) calc(50vw - 32px), calc(100vw - 48px)" loading="lazy" decoding="async" alt="A road curving through a green valley between mountains"></button><figcaption><small>Iceland</small>The road ahead</figcaption></figure>
+        <figure data-cat="night"><button class="open" type="button" aria-haspopup="dialog" data-full="dsc00508"><img data-photo="dsc00508" sizes="(min-width: 1100px) 390px, (min-width: 728px) calc(50vw - 32px), calc(100vw - 48px)" loading="lazy" decoding="async" alt="Two lit station clock faces against the night sky"></button><figcaption><small>Night</small>Station clocks</figcaption></figure>
+        <figure data-cat="street"><button class="open" type="button" aria-haspopup="dialog" data-full="dsc09919"><img data-photo="dsc09919" sizes="(min-width: 1100px) 390px, (min-width: 728px) calc(50vw - 32px), calc(100vw - 48px)" loading="lazy" decoding="async" alt="People walking down a busy Rotterdam shopping street"></button><figcaption><small>Street</small>Streets of Rotterdam</figcaption></figure>
+        <figure data-cat="travel"><button class="open" type="button" aria-haspopup="dialog" data-full="dsc08842"><img data-photo="dsc08842" sizes="(min-width: 1100px) 390px, (min-width: 728px) calc(50vw - 32px), calc(100vw - 48px)" loading="lazy" decoding="async" alt="A faint rainbow over moody grassland in Iceland"></button><figcaption><small>Iceland</small>After the rain</figcaption></figure>
+        <figure data-cat="events"><button class="open" type="button" aria-haspopup="dialog" data-full="img_1850"><img data-photo="img_1850" sizes="(min-width: 1100px) 390px, (min-width: 728px) calc(50vw - 32px), calc(100vw - 48px)" loading="lazy" decoding="async" alt="Performer on stage bathed in red light"></button><figcaption><small>Concert</small>Red</figcaption></figure>
+        <figure data-cat="street"><button class="open" type="button" aria-haspopup="dialog" data-full="dsc01995"><img data-photo="dsc01995" sizes="(min-width: 1100px) 390px, (min-width: 728px) calc(50vw - 32px), calc(100vw - 48px)" loading="lazy" decoding="async" alt="Rotterdam harbour with cranes and towers fading into fog"></button><figcaption><small>Rotterdam</small>Hello darkness, my old friend</figcaption></figure>
+        <figure data-cat="street"><button class="open" type="button" aria-haspopup="dialog" data-full="dsc09640"><img data-photo="dsc09640" sizes="(min-width: 1100px) 390px, (min-width: 728px) calc(50vw - 32px), calc(100vw - 48px)" loading="lazy" decoding="async" alt="Person sitting alone on a bench facing the water"></button><figcaption><small>Rotterdam</small>Must be feeling good!</figcaption></figure>
+        <figure data-cat="night"><button class="open" type="button" aria-haspopup="dialog" data-full="dsc00498"><img data-photo="dsc00498" sizes="(min-width: 1100px) 390px, (min-width: 728px) calc(50vw - 32px), calc(100vw - 48px)" loading="lazy" decoding="async" alt="A lone figure walking under lamps in a dark passage"></button><figcaption><small>Night</small>Night time</figcaption></figure>
+        <figure data-cat="travel"><button class="open" type="button" aria-haspopup="dialog" data-full="dsc08612"><img data-photo="dsc08612" sizes="(min-width: 1100px) 390px, (min-width: 728px) calc(50vw - 32px), calc(100vw - 48px)" loading="lazy" decoding="async" alt="Dark clouds over a wide green valley with a fence line in Iceland"></button><figcaption><small>Iceland</small>Another day, another wonderful nature</figcaption></figure>
+        <figure data-cat="travel"><button class="open" type="button" aria-haspopup="dialog" data-full="dsc01533"><img data-photo="dsc01533" sizes="(min-width: 1100px) 390px, (min-width: 728px) calc(50vw - 32px), calc(100vw - 48px)" loading="lazy" decoding="async" alt="A tree-lined path covered in autumn leaves"></button><figcaption><small>Rotterdam</small>Autumn walk</figcaption></figure>
+        <figure data-cat="travel"><button class="open" type="button" aria-haspopup="dialog" data-full="dsc02076"><img data-photo="dsc02076" sizes="(min-width: 1100px) 390px, (min-width: 728px) calc(50vw - 32px), calc(100vw - 48px)" loading="lazy" decoding="async" alt="A single bird in flight against a pale sky"></button><figcaption><small>Nature</small>Do you think the bird saw me too?</figcaption></figure>
       </div>
 
       <p class="more reveal"><a href="https://www.instagram.com/yayas_photo/" target="_blank" rel="noopener">More on Instagram — @yayas_photo →</a></p>
@@ -211,7 +270,7 @@
 
   <section id="about">
     <div class="wrap about">
-      <img class="reveal" src="/img/dsc09919-md.jpg" width="800" height="1200" loading="lazy" alt="Rotterdam street scene">
+      <img class="reveal" data-photo="dsc09919" sizes="(min-width: 960px) 510px, calc(100vw - 48px)" loading="lazy" decoding="async" alt="Rotterdam street scene">
       <div class="reveal">
         <p class="eyebrow">About</p>
         <h2>Hi, I'm Yahia.</h2>
@@ -239,18 +298,78 @@
         <div class="card reveal"><div class="num">03</div><h3>Street &amp; editorial</h3><p>City stories and lifestyle imagery for brands, blogs and publications.</p></div>
         <div class="card reveal"><div class="num">04</div><h3>Travel</h3><p>Landscape and travel work for tourism, hospitality and print.</p></div>
       </div>
-      <div class="hire-cta reveal">
-        <img src="/img/dsc09640-lg.jpg" alt="" loading="lazy">
-        <div>
+      <div class="hire-cta reveal" id="inquire">
+        <img data-photo="dsc09640" sizes="(min-width: 1240px) 1192px, calc(100vw - 48px)" alt="" loading="lazy" decoding="async">
+        <div class="intro">
           <h2>Tell me about your project.</h2>
-          <p>Send me a message on Instagram with what you have in mind, the date and the location, and I'll get back to you with ideas and a quote.</p>
+          <p>Tell me what you have in mind, the date and the location, and I'll get back to you within two days with ideas and a quote.</p>
+          <div class="alt-contact">
+            <a href="mailto:{{CONTACT_EMAIL}}?subject=Photo%20shoot%20inquiry">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+              {{CONTACT_EMAIL}}
+            </a>
+            <a href="https://ig.me/m/yayas_photo" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+              Or message me on Instagram
+            </a>
+          </div>
         </div>
-        <div>
-          <a class="btn primary" href="https://ig.me/m/yayas_photo" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-            Message me on Instagram
-          </a>
-        </div>
+        <form class="inquiry" id="inquiry" action="mailto:{{CONTACT_EMAIL}}?subject=Photo%20shoot%20inquiry" method="post" enctype="text/plain" novalidate>
+          <div class="row">
+            <div class="field">
+              <label for="f-name">Your name</label>
+              <input id="f-name" name="name" autocomplete="name" required>
+              <span class="err">Please tell me your name.</span>
+            </div>
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required>
+              <span class="err">I need an email address to reply, like name@example.com.</span>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="f-type">Type of shoot</label>
+              <select id="f-type" name="type" required>
+                <option value="">Choose one</option>
+                <option>Portraits</option>
+                <option>Event or concert</option>
+                <option>Street or editorial</option>
+                <option>Travel</option>
+                <option>Something else</option>
+              </select>
+              <span class="err">Pick the closest match. "Something else" is fine.</span>
+            </div>
+            <div class="field">
+              <label for="f-date">Date <span class="opt">(if known)</span></label>
+              <input id="f-date" name="date" type="date">
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="f-where">Location <span class="opt">(optional)</span></label>
+              <input id="f-where" name="location" placeholder="e.g. Rotterdam centre">
+            </div>
+            <div class="field">
+              <label for="f-budget">Budget <span class="opt">(optional)</span></label>
+              <select id="f-budget" name="budget">
+                <option value="">Not sure yet</option>
+                <option>Under €250</option>
+                <option>€250 – €500</option>
+                <option>€500 – €1,000</option>
+                <option>Over €1,000</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-msg">What do you have in mind?</label>
+            <textarea id="f-msg" name="message" required></textarea>
+            <span class="err">A sentence or two is enough.</span>
+          </div>
+          <button class="btn primary" type="submit">Write the email</button>
+          <p class="note">This opens your email app with everything filled in, so you can check it before sending.</p>
+          <p class="status" id="inquiry-status" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </div>
   </section>
@@ -263,12 +382,12 @@
   </div>
 </footer>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
-  <button class="close" aria-label="Close">×</button>
-  <button class="prev" aria-label="Previous photo">‹</button>
-  <img alt="">
-  <div class="cap"></div>
-  <button class="next" aria-label="Next photo">›</button>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <button class="close" type="button" aria-label="Close">×</button>
+  <button class="prev" type="button" aria-label="Previous photo">‹</button>
+  <picture><source type="image/avif"><img alt=""></picture>
+  <div class="cap" aria-live="polite"></div>
+  <button class="next" type="button" aria-label="Next photo">›</button>
 </div>
 
 <script>
@@ -296,30 +415,97 @@
   });
 
   // lightbox
-  var lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('.cap'), cur = 0, last = null;
+  var lb = document.getElementById('lb'), lbSrc = lb.querySelector('source'), lbImg = lb.querySelector('img'),
+      lbCap = lb.querySelector('.cap'), btns = lb.querySelectorAll('button'),
+      page = [document.getElementById('nav'), document.querySelector('main'), document.querySelector('footer')],
+      cur = 0, last = null;
   function visible(){ return figs.filter(function(f){ return !f.classList.contains('hide'); }); }
-  function show(i){
-    var v = visible(); cur = (i + v.length) % v.length; var f = v[cur];
-    lbImg.src = f.dataset.lg; lbImg.alt = f.querySelector('img').alt;
-    lbCap.textContent = f.querySelector('figcaption').lastChild.textContent;
+  // Width the photo will actually be drawn at, so the browser picks the right file.
+  function sizesFor(b){
+    var w = +b.dataset.w, h = +b.dataset.h, maxW = window.innerWidth - 48, maxH = window.innerHeight - 120;
+    return Math.ceil(Math.min(maxW, maxH * w / h)) + 'px';
   }
-  function open(f){ last = f; show(visible().indexOf(f)); lb.classList.add('open'); document.body.style.overflow='hidden'; lb.querySelector('.close').focus(); }
-  function close(){ lb.classList.remove('open'); document.body.style.overflow=''; if(last) last.focus(); }
-  figs.forEach(function(f){
-    f.addEventListener('click', function(){ open(f); });
-    f.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(f);} });
-  });
+  function load(b, pic){
+    var s = sizesFor(b);
+    pic.src.sizes = s; pic.src.srcset = b.dataset.avif;
+    pic.img.sizes = s; pic.img.srcset = b.dataset.jpg;
+  }
+  function preload(b){
+    var p = document.createElement('picture'), s = document.createElement('source'), i = document.createElement('img');
+    s.type = 'image/avif'; p.appendChild(s); p.appendChild(i); load(b, {src:s, img:i});
+  }
+  function show(i){
+    var v = visible(); cur = (i + v.length) % v.length;
+    var f = v[cur], b = f.querySelector('.open');
+    lb.classList.add('loading');
+    lbImg.removeAttribute('src');
+    load(b, {src:lbSrc, img:lbImg});
+    lbImg.alt = f.querySelector('img').alt;
+    lbCap.innerHTML = '';
+    lbCap.appendChild(document.createTextNode(f.querySelector('figcaption').lastChild.textContent));
+    var n = document.createElement('span'); n.className = 'count'; n.textContent = (cur + 1) + ' / ' + v.length;
+    lbCap.appendChild(n);
+    if (v.length > 1){ preload(v[(cur + 1) % v.length].querySelector('.open')); preload(v[(cur - 1 + v.length) % v.length].querySelector('.open')); }
+  }
+  lbImg.addEventListener('load', function(){ lb.classList.remove('loading'); });
+  lbImg.addEventListener('error', function(){ lb.classList.remove('loading'); });
+  function open(f){
+    last = f.querySelector('.open'); show(visible().indexOf(f));
+    lb.hidden = false; lb.classList.add('open'); document.body.style.overflow = 'hidden';
+    page.forEach(function(el){ if(el) el.inert = true; });
+    lb.querySelector('.close').focus();
+  }
+  function close(){
+    lb.classList.remove('open'); lb.hidden = true; document.body.style.overflow = '';
+    page.forEach(function(el){ if(el) el.inert = false; });
+    if(last) last.focus();
+  }
+  figs.forEach(function(f){ f.querySelector('.open').addEventListener('click', function(){ open(f); }); });
   lb.querySelector('.close').addEventListener('click', close);
   lb.querySelector('.prev').addEventListener('click', function(){ show(cur-1); });
   lb.querySelector('.next').addEventListener('click', function(){ show(cur+1); });
   lb.addEventListener('click', function(e){ if(e.target===lb) close(); });
   document.addEventListener('keydown', function(e){
     if(!lb.classList.contains('open')) return;
-    if(e.key==='Escape') close(); else if(e.key==='ArrowLeft') show(cur-1); else if(e.key==='ArrowRight') show(cur+1);
+    if(e.key==='Escape') close();
+    else if(e.key==='ArrowLeft') show(cur-1);
+    else if(e.key==='ArrowRight') show(cur+1);
+    else if(e.key==='Tab'){ // keep keyboard focus inside the viewer
+      var first = btns[0], lastBtn = btns[btns.length-1];
+      if(e.shiftKey && document.activeElement===first){ e.preventDefault(); lastBtn.focus(); }
+      else if(!e.shiftKey && document.activeElement===lastBtn){ e.preventDefault(); first.focus(); }
+    }
   });
   var sx = null;
   lb.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, {passive:true});
   lb.addEventListener('touchend', function(e){ if(sx===null) return; var dx = e.changedTouches[0].clientX - sx; if(Math.abs(dx)>50) show(cur + (dx<0?1:-1)); sx=null; });
+
+  // inquiry form: compose an email the visitor can check and send
+  var form = document.getElementById('inquiry'), status = document.getElementById('inquiry-status');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!form.checkValidity()){
+      form.classList.add('tried');
+      var bad = form.querySelector(':invalid'); if(bad) bad.focus();
+      return;
+    }
+    var v = function(n){ return form.elements[n].value.trim(); };
+    var to = form.getAttribute('action').replace(/^mailto:/,'').split('?')[0];
+    var subject = 'Photo shoot inquiry: ' + v('type') + (v('date') ? ' on ' + v('date') : '');
+    var body = [
+      'Hi Yahia,', '', v('message'), '',
+      'Type of shoot: ' + v('type'),
+      'Date: ' + (v('date') || 'not fixed yet'),
+      'Location: ' + (v('location') || 'not decided'),
+      'Budget: ' + (v('budget') || 'not sure yet'), '',
+      v('name'), v('email')
+    ].join('\n');
+    window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    status.innerHTML = '';
+    status.appendChild(document.createTextNode('Your email app should now be open with the message ready. Nothing opened? Email me directly at '));
+    var a = document.createElement('a'); a.href = 'mailto:' + to; a.textContent = to; status.appendChild(a);
+    status.appendChild(document.createTextNode('.'));
+  });
 })();
 </script>
 </body>
