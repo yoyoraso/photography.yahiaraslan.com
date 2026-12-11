@@ -119,8 +119,8 @@
   .card p{color:var(--muted);font-size:15px;margin:0}
   .hire-cta{position:relative;border-radius:8px;overflow:hidden;padding:72px 56px;display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
   .hire-cta img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%}
-  .hire-cta::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,17,15,.92) 0%,rgba(20,17,15,.6) 60%,rgba(20,17,15,.35) 100%);z-index:1}
-  .hire-cta > div{position:relative;z-index:2}
+  .hire-cta::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,17,15,.92) 0%,rgba(20,17,15,.6) 60%,rgba(20,17,15,.35) 100%);z-index:1;pointer-events:none}
+  .hire-cta > div,.hire-cta > form{position:relative;z-index:2}
   .hire-cta h2{margin-bottom:10px}
   .hire-cta p{color:#d8cec2;margin:0;max-width:480px}
   .hire-cta{align-items:flex-start}
@@ -131,7 +131,7 @@
   .alt-contact svg{width:18px;height:18px;flex:none}
 
   /* inquiry form */
-  .inquiry{flex:1 1 440px;max-width:560px;background:rgba(20,17,15,.82);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:8px;padding:28px}
+  .inquiry{flex:1 1 440px;max-width:560px;background:rgba(20,17,15,.9);border:1px solid var(--line);border-radius:8px;padding:28px}
   .inquiry .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
   .field label{font-size:13px;color:var(--muted);letter-spacing:.04em}
@@ -158,7 +158,7 @@
   /* lightbox */
   .lb{position:fixed;inset:0;z-index:50;background:rgba(10,8,7,.96);display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px}
   .lb.open{display:flex}
-  .lb img{max-width:100%;max-height:calc(100vh - 120px);width:auto;height:auto;object-fit:contain;border-radius:2px;transition:opacity .25s}
+  .lb img{max-width:100%;max-height:calc(100vh - 120px);width:auto;height:auto;object-fit:contain;border-radius:2px;transition:opacity .2s}
   .lb.loading img{opacity:.35}
   .lb.loading::after{content:"";position:absolute;top:50%;left:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border:3px solid rgba(239,231,221,.25);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
@@ -430,25 +430,33 @@
     pic.src.sizes = s; pic.src.srcset = b.dataset.avif;
     pic.img.sizes = s; pic.img.srcset = b.dataset.jpg;
   }
-  function preload(b){
+  // An off-screen copy of a photo: the browser picks, downloads and decodes the right file.
+  function offscreen(b){
     var p = document.createElement('picture'), s = document.createElement('source'), i = document.createElement('img');
     s.type = 'image/avif'; p.appendChild(s); p.appendChild(i); load(b, {src:s, img:i});
+    return i;
   }
+  var token = 0, spinTimer = null;
   function show(i){
     var v = visible(); cur = (i + v.length) % v.length;
-    var f = v[cur], b = f.querySelector('.open');
-    lb.classList.add('loading');
-    lbImg.removeAttribute('src');
-    load(b, {src:lbSrc, img:lbImg});
-    lbImg.alt = f.querySelector('img').alt;
-    lbCap.innerHTML = '';
-    lbCap.appendChild(document.createTextNode(f.querySelector('figcaption').lastChild.textContent));
-    var n = document.createElement('span'); n.className = 'count'; n.textContent = (cur + 1) + ' / ' + v.length;
-    lbCap.appendChild(n);
-    if (v.length > 1){ preload(v[(cur + 1) % v.length].querySelector('.open')); preload(v[(cur - 1 + v.length) % v.length].querySelector('.open')); }
+    var f = v[cur], b = f.querySelector('.open'), my = ++token, next = offscreen(b);
+    // Keep the current photo on screen until the next one is decoded, so there is no
+    // blank frame or flicker. Only show the spinner if that takes a noticeable time.
+    clearTimeout(spinTimer);
+    spinTimer = setTimeout(function(){ if (my === token) lb.classList.add('loading'); }, 150);
+    function swap(){
+      if (my !== token) return; // the visitor already moved on
+      clearTimeout(spinTimer); lb.classList.remove('loading');
+      load(b, {src:lbSrc, img:lbImg});
+      lbImg.alt = f.querySelector('img').alt;
+      lbCap.innerHTML = '';
+      lbCap.appendChild(document.createTextNode(f.querySelector('figcaption').lastChild.textContent));
+      var n = document.createElement('span'); n.className = 'count'; n.textContent = (cur + 1) + ' / ' + v.length;
+      lbCap.appendChild(n);
+    }
+    (next.decode ? next.decode() : Promise.reject()).then(swap, swap);
+    if (v.length > 1){ offscreen(v[(cur + 1) % v.length].querySelector('.open')); offscreen(v[(cur - 1 + v.length) % v.length].querySelector('.open')); }
   }
-  lbImg.addEventListener('load', function(){ lb.classList.remove('loading'); });
-  lbImg.addEventListener('error', function(){ lb.classList.remove('loading'); });
   function open(f){
     last = f.querySelector('.open'); show(visible().indexOf(f));
     lb.hidden = false; lb.classList.add('open'); document.body.style.overflow = 'hidden';
