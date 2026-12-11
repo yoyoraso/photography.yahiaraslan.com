@@ -43,7 +43,7 @@ for i in 1 2 3 4 5; do
 done
 ok=1
 [[ "$live" == "$sha" ]] || { echo "live version is '$live', expected $sha" >&2; ok=0; }
-curl -fsS "$SITE_URL/" | grep -q 'Quiet moments' || { echo "homepage check failed" >&2; ok=0; }
+home=$(curl -fsS "$SITE_URL/" || true); [[ "$home" == *'Quiet moments'* ]] || { echo "homepage check failed" >&2; ok=0; }
 for page in $(sed -n 's:.*<loc>\(.*\)</loc>.*:\1:p' dist/sitemap.xml); do
   code=$(curl -s -o /dev/null -w '%{http_code}' "$page")
   [[ "$code" == 200 ]] || { echo "$page returned $code" >&2; ok=0; }
