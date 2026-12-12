@@ -100,18 +100,18 @@ async function walk(dir, base = dir) {
 }
 
 // ---- Languages ----------------------------------------------------------------
-// English pages live at the root, Arabic ones under /ar/ with the same path, and
-// the events page also has a Dutch version. Every page links to its other
-// versions (hreflang) and the nav offers a switch.
+// English pages live at the root; Dutch and Arabic ones under /nl/ and /ar/ with
+// the same path, except that the Dutch events page is /nl/evenementen/. Every
+// page links to its other versions (hreflang) and the nav offers a switch.
 let OUTPUTS = new Set();
 const urlOf = (rel) => `/${rel.replace(/index\.html$/, '')}`;
 const langOf = (rel) => (rel.startsWith('ar/') ? 'ar' : rel.startsWith('nl/') ? 'nl' : 'en');
+const NL_EVENTS = 'nl/evenementen/index.html';
 
 function alternates(rel) {
   if (rel.startsWith('404')) return null;
-  const en = rel.startsWith('nl/evenementen/') ? 'events/index.html' : rel.replace(/^ar\//, '');
-  const alt = { en, ar: `ar/${en}` };
-  if (en === 'events/index.html') alt.nl = 'nl/evenementen/index.html';
+  const en = rel === NL_EVENTS ? 'events/index.html' : rel.replace(/^(ar|nl)\//, '');
+  const alt = { en, nl: en === 'events/index.html' ? NL_EVENTS : `nl/${en}`, ar: `ar/${en}` };
   for (const r of Object.values(alt)) if (!OUTPUTS.has(r)) throw new Error(`${rel}: no ${r} to link to as another language`);
   return alt;
 }
@@ -123,11 +123,14 @@ function hreflangTags(rel) {
     + `\n<link rel="alternate" hreflang="x-default" href="${SITE_URL}${urlOf(alt.en)}">`;
 }
 
+// The nav's language switch: links to this page in the other two languages.
+const LANG_LINK = { en: ['EN', 'English', 'ltr'], nl: ['NL', 'Nederlands', 'ltr'], ar: ['عربي', 'العربية', 'rtl'] };
 function langSwitch(rel) {
-  const alt = alternates(rel) || { en: 'index.html', ar: 'ar/index.html' };
-  return langOf(rel) === 'ar'
-    ? `<a href="${urlOf(alt.en)}" lang="en" hreflang="en" dir="ltr">English</a>`
-    : `<a href="${urlOf(alt.ar)}" lang="ar" hreflang="ar" dir="rtl">عربي</a>`;
+  const alt = alternates(rel) || { en: 'index.html', nl: 'nl/index.html', ar: 'ar/index.html' };
+  return Object.keys(LANG_LINK).filter((l) => l !== langOf(rel)).map((l) => {
+    const [text, name, dir] = LANG_LINK[l];
+    return `<a href="${urlOf(alt[l])}" lang="${l}" hreflang="${l}" dir="${dir}" title="${name}">${text}</a>`;
+  }).join(' ');
 }
 
 // Turn a source page into the published one: partials, photos, placeholders.
@@ -195,19 +198,20 @@ function layout(list, photos) {
 // Words the generated series pages and cards need, per language.
 const WORDS = {
   en: { prefix: '', no: 'No. ', photos: 'photos', home: 'Yahia Raslan Photography', series: 'Series' },
+  nl: { prefix: '/nl', no: 'Nr. ', photos: "foto's", home: 'Yahia Raslan Fotografie', series: 'Series' },
   ar: { prefix: '/ar', no: 'رقم ', photos: 'صور', home: 'يحيى رسلان', series: 'المجموعات' },
 };
 
-// The Arabic version of a series: its text from series.ar.json, its photos from series.json.
-function localize(s, ar) {
-  const a = ar[s.slug];
-  if (!a) throw new Error(`series.ar.json: no Arabic text for series "${s.slug}"`);
+// A translated series: its text from series.<lang>.json, its photos from series.json.
+function localize(s, text, lang) {
+  const a = text[s.slug], file = `series.${lang}.json`;
+  if (!a) throw new Error(`${file}: no text for series "${s.slug}"`);
   for (const k of ['title', 'meta', 'genre', 'intro', 'description'])
-    if (!a[k]) throw new Error(`series.ar.json: "${s.slug}" has no ${k}`);
+    if (!a[k]) throw new Error(`${file}: "${s.slug}" has no ${k}`);
   return {
-    ...s, lang: 'ar', title: a.title, meta: a.meta, genre: a.genre, intro: a.intro, description: a.description,
+    ...s, lang, title: a.title, meta: a.meta, genre: a.genre, intro: a.intro, description: a.description,
     photos: s.photos.map(([n]) => {
-      if (!a.photos?.[n]) throw new Error(`series.ar.json: "${s.slug}" has no text for photo ${n}`);
+      if (!a.photos?.[n]) throw new Error(`${file}: "${s.slug}" has no text for photo ${n}`);
       return [n, ...a.photos[n]];
     }),
   };
@@ -230,7 +234,7 @@ function seriesPage(s, i, next, photos, template) {
 }
 
 // "Street · October 2026" -> "street"; used in titles ("street photography").
-// (Arabic series carry their own genre, e.g. "تصوير شارع".)
+// (Translated series carry their own, e.g. "straatfotografie", "تصوير شارع".)
 function genre(s) { return s.meta.split(' · ')[0].toLowerCase(); }
 
 // Structured data for a series page: breadcrumbs, plus the photos as an image
@@ -325,14 +329,14 @@ async function main() {
 
   // 4. Pages: the ones in site/, then one per series in series.json
   const { series } = JSON.parse(await readFile(path.join(ROOT, 'series.json'), 'utf8'));
-  const { series: arText } = JSON.parse(await readFile(path.join(ROOT, 'series.ar.json'), 'utf8'));
-  const seriesBy = {
-    en: series.map((s) => ({ ...s, lang: 'en', genre: genre(s) })),
-    ar: series.map((s) => localize(s, arText)),
-  };
+  const seriesBy = { en: series.map((s) => ({ ...s, lang: 'en', genre: genre(s) })) };
+  for (const lang of ['nl', 'ar']) {
+    const { series: text } = JSON.parse(await readFile(path.join(ROOT, `series.${lang}.json`), 'utf8'));
+    seriesBy[lang] = series.map((s) => localize(s, text, lang));
+  }
   const out = pages.map((rel) => [rel, readFileSync(path.join(SRC, rel), 'utf8')
-    .replace('<!-- series-cards -->', () => seriesCards(seriesBy[langOf(rel) === 'ar' ? 'ar' : 'en']))]);
-  for (const [lang, file] of [['en', 'series-page.html'], ['ar', 'series-page.ar.html']]) {
+    .replace('<!-- series-cards -->', () => seriesCards(seriesBy[langOf(rel)]))]);
+  for (const [lang, file] of [['en', 'series-page.html'], ['nl', 'series-page.nl.html'], ['ar', 'series-page.ar.html']]) {
     const template = readFileSync(path.join(SRC, '_partials', file), 'utf8');
     const list = seriesBy[lang];
     list.forEach((s, i) => out.push([`${lang === 'en' ? '' : `${lang}/`}series/${s.slug}/index.html`,
@@ -349,9 +353,9 @@ async function main() {
   //    photos on each page listed as <image:image> so they can show in image search.
   const today = new Date().toISOString().slice(0, 10);
   const pageImages = (page) => {
-    const rel = page.replace(/^ar\//, '');
+    const rel = page === NL_EVENTS ? 'events/index.html' : page.replace(/^(ar|nl)\//, '');
     if (rel === 'index.html') return [OG_PHOTO, ...series.map((s) => s.cover), 'yahia'];
-    if (rel === 'events/index.html' || rel === 'nl/evenementen/index.html') return ['dsc00498'];
+    if (rel === 'events/index.html') return ['dsc00498'];
     const s = series.find((x) => rel === `series/${x.slug}/index.html`);
     return s ? s.photos.map(([n]) => n) : [];
   };

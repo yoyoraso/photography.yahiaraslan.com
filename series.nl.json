@@ -1,0 +1,146 @@
+{
+  "_note": "Dutch text for each series in series.json, keyed by slug. Every series and photo needs an entry; the build fails otherwise.",
+  "series": {
+    "rotterdam-fog": {
+      "title": "Rotterdam in de mist",
+      "meta": "Straat · november 2026",
+      "genre": "straatfotografie",
+      "intro": "Een mistige novembermiddag in Rotterdam. Zes foto's van een wandeling van ongeveer een uur, in de volgorde waarin ik ze maakte.",
+      "description": "Een mistige novembermiddag in Rotterdam: de skyline, de Erasmusbrug en de haven die verdwijnen in de mist.",
+      "photos": {
+        "dsc01533": [
+          "Een pad met bomen aan weerszijden, bedekt met herfstbladeren",
+          "Herfstwandeling"
+        ],
+        "dsc01790": [
+          "Rotterdamse torens die in de mist boven de rivier verdwijnen",
+          "Skyline opgeslokt door de mist"
+        ],
+        "dsc01881": [
+          "Close-up van een bronzen buste met een onscherpe straat erachter",
+          "Brons en bokeh"
+        ],
+        "dsc01921": [
+          "De Erasmusbrug die vervaagt in dichte mist",
+          "Erasmusbrug in de mist"
+        ],
+        "dsc01995": [
+          "De Rotterdamse haven met kranen en torens die in de mist vervagen",
+          "De haven verdwijnt in de mist"
+        ],
+        "dsc02076": [
+          "Eén vogel in de vlucht tegen een bleke lucht",
+          "Zou de vogel mij ook gezien hebben?"
+        ]
+      }
+    },
+    "tove-lo": {
+      "title": "Tove Lo, Estrus-tour",
+      "meta": "Concert · november 2026",
+      "genre": "concertfotografie",
+      "intro": "Tove Lo tijdens de Estrus-tour. Drie foto's, met een telefoon gemaakt tijdens de show, in de volgorde waarin ik ze maakte.",
+      "description": "Tove Lo live tijdens de Estrus-tour, november 2026: drie concertfoto's in blauw, oranje en rood licht.",
+      "photos": {
+        "img_1720": [
+          "Tove Lo op het podium in warm oranje licht",
+          "Eindelijk was het zover"
+        ],
+        "img_1829": [
+          "Zangeres op het podium in één blauwe lichtbundel",
+          "Blauw"
+        ],
+        "img_1850": [
+          "Artiest op het podium in rood licht",
+          "Rood"
+        ]
+      }
+    },
+    "after-dark": {
+      "title": "Na het donker",
+      "meta": "Nacht · Zürich · november 2026",
+      "genre": "nachtfotografie",
+      "intro": "Een novemberavond in Zürich, Zwitserland: zo'n veertig minuten wandelen na het donker. Vier foto's in de volgorde waarin ik ze maakte.",
+      "description": "Nachtfotografie van één novemberavond in Zürich, Zwitserland: een verlichte tunnel, een eenzame figuur onder lampen, stationsklokken en een gloeiende overkapping.",
+      "photos": {
+        "dsc00444": [
+          "Een gewelfde tunnel, verlicht door een paar lampen, die het donker in leidt",
+          "Wat is er aan de andere kant?"
+        ],
+        "dsc00498": [
+          "Een eenzame figuur die onder lampen door een donkere passage loopt",
+          "Nacht"
+        ],
+        "dsc00508": [
+          "Twee verlichte stationsklokken tegen de nachtlucht",
+          "Stationsklokken"
+        ],
+        "dsc00619": [
+          "Een gloeiende, gewelfde overkapping 's nachts",
+          "Na het donker"
+        ]
+      }
+    },
+    "saturday-in-rotterdam": {
+      "title": "Zaterdag in Rotterdam",
+      "meta": "Straat · oktober 2026",
+      "genre": "straatfotografie",
+      "intro": "Een zaterdagmiddag in Rotterdam: het water, de markt op de Blaak en de winkelstraten. Vijf foto's in de volgorde waarin ik ze maakte.",
+      "description": "Straatfotografie van een zaterdagmiddag in Rotterdam: de waterkant, de markt op de Blaak en de winkelstraten.",
+      "photos": {
+        "dsc09640": [
+          "Iemand die alleen op een bankje naar het water zit te kijken",
+          "Die voelt zich vast goed!"
+        ],
+        "dsc09773": [
+          "Winkelend publiek op de zaterdagmarkt op de Blaak in Rotterdam",
+          "Zaterdagmarkt, Rotterdam Blaak"
+        ],
+        "dsc09833": [
+          "Felroze bloemen bij een marktkraam",
+          "Bloemen, net zo mooi als jij"
+        ],
+        "dsc09919": [
+          "Mensen in een drukke winkelstraat in Rotterdam",
+          "Straten van Rotterdam"
+        ],
+        "dsc00039": [
+          "Close-up van een duif op een houten reling",
+          "Ik kan bevestigen dat ze een oogje op me had"
+        ]
+      }
+    },
+    "iceland": {
+      "title": "IJsland",
+      "meta": "Reizen · september 2026",
+      "genre": "reisfotografie",
+      "intro": "Eén dag in IJsland, van het middaguur tot het avondlicht. Zes foto's in de volgorde waarin ik ze maakte.",
+      "description": "Eén dag in IJsland in zes foto's: rode daken, stil water, een weg door de vallei en een regenboog na de regen.",
+      "photos": {
+        "dsc08296": [
+          "Huisjes met rode daken onder een diepblauwe lucht in IJsland",
+          "Rode daken"
+        ],
+        "dsc08349": [
+          "Grillige bergen die weerspiegelen in stil water in IJsland",
+          "Spiegel"
+        ],
+        "dsc08420": [
+          "Een weg die door een groene vallei tussen de bergen slingert",
+          "De weg voor ons"
+        ],
+        "dsc08612": [
+          "Donkere wolken boven een wijde groene vallei met een hek in IJsland",
+          "Weer een dag, weer prachtige natuur"
+        ],
+        "dsc08812": [
+          "Twee wandelaars op een grasrug onder een dramatische lucht",
+          "De tijd gaat, herinneringen blijven"
+        ],
+        "dsc08842": [
+          "Een vage regenboog boven somber grasland in IJsland",
+          "Na de regen"
+        ]
+      }
+    }
+  }
+}

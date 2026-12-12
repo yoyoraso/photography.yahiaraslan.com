@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%TITLE%: %GENRE% | Yahia Raslan, Rotterdam</title>
+<meta name="description" content="%DESCRIPTION%">
+<link rel="canonical" href="{{SITE_URL}}/nl/series/%SLUG%/">
+<meta property="og:title" content="%TITLE% — Yahia Raslan">
+<meta property="og:description" content="%DESCRIPTION%">
+<meta property="og:url" content="{{SITE_URL}}/nl/series/%SLUG%/">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:image" content="{{SITE_URL}}/img/%COVER%-1600.jpg">
+<meta property="og:image:alt" content="%COVER_ALT%">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<!-- include head.html -->
+<script type="application/ld+json">%JSONLD%</script>
+<style>
+<!-- include base.css -->
+<!-- include series.css -->
+</style>
+</head>
+<body>
+<!-- include nav.nl.html -->
+<main id="main">
+  <header class="s-head">
+    <div class="wrap">
+      <div>
+        <a class="back label" href="/nl/#series">← Alle series</a>
+        <h1>%TITLE%</h1>
+        <p class="label">%NUMBER% · %META%</p>
+      </div>
+      <p class="s-intro">%INTRO%</p>
+    </div>
+  </header>
+  <div class="wrap seq">
+%PHOTOS%
+  </div>
+  <section class="s-next" aria-label="Verder kijken">
+    <div class="wrap">
+      <a class="next" href="/nl/series/%NEXT_SLUG%/"><img data-photo="%NEXT_COVER%" sizes="(min-width: 761px) 30vw, 100vw" loading="lazy" decoding="async" alt=""><span><span class="label">Volgende serie</span><strong>%NEXT_TITLE% →</strong></span></a>
+      <div class="s-cta">
+        <p class="label">Opdrachten</p>
+        <p>Portretten, evenementen en redactioneel werk in en rond Rotterdam.</p>
+        <a class="btn" href="/nl/#hire">Vertel me over je project</a>
+      </div>
+    </div>
+  </section>
+</main>
+<!-- include footer.nl.html -->
+</body>
+</html>

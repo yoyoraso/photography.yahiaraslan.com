@@ -24,6 +24,7 @@ header.top .wrap{display:flex;align-items:baseline;justify-content:space-between
 .top ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase}
 .top ul a{text-decoration:none;color:var(--muted);transition:color .2s}
 .top ul a:hover{color:var(--ink)}
+.top .langs{display:flex;gap:10px}
 
 /* the one button */
 .btn{display:inline-flex;align-items:center;gap:12px;padding:15px 24px;background:var(--ink);color:var(--bg);border:0;border-radius:0;font:500 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .2s}
@@ -43,7 +44,10 @@ footer a:hover{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media (max-width:560px){
   body{font-size:17px}
-  .top ul{gap:12px;font-size:11px;letter-spacing:.06em}
-  .brand{white-space:nowrap;font-size:20px}
-  header.top .wrap{gap:12px}
+  /* Phones: the name on its own line, the menu in a row under it. */
+  header.top .wrap{flex-wrap:wrap;row-gap:14px;padding-top:22px;padding-bottom:22px}
+  header.top nav{flex:1 0 100%}
+  .top ul{gap:18px;font-size:11px;letter-spacing:.08em}
+  .top ul a{white-space:nowrap}
+  .top .langs{margin-inline-start:auto}
 }

@@ -14,6 +14,4 @@
 .faq dd{margin:8px 0 0;padding-bottom:22px;border-bottom:1px solid var(--line);color:var(--muted);max-width:62ch}
 .svc-cta{padding-top:clamp(80px,10vw,140px);display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center}
 .svc-cta p{margin:0;max-width:44ch}
-.lang{text-decoration:none}
-.lang:hover{color:var(--ink)}
 @media (max-width:760px){ .svc{grid-template-columns:1fr} }

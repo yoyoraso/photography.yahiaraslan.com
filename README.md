@@ -43,10 +43,11 @@ Series pages (`/series/<slug>/`) are generated from `series.json`: title, intro 
 
 ### Languages
 
-English pages are at the root and Arabic (Egyptian) versions live under `/ar/` with the same path; the events page also has a Dutch version at `/nl/evenementen/`. The build adds the `hreflang` links and the language switch in the nav.
+English pages are at the root; Dutch and Arabic (Egyptian) versions live under `/nl/` and `/ar/` with the same path, except the Dutch events page, which is `/nl/evenementen/`. The build adds the `hreflang` links and the language switch in the nav.
 
-- Arabic series pages come from `series.ar.json` (keyed by slug, with an alt text and caption per photo). **A new series needs its Arabic entry too, or the build fails.**
-- Hand-written Arabic pages: `site/ar/index.html`, `site/ar/events/index.html`, `site/ar/privacy.html`; they use `_partials/nav.ar.html`, `footer.ar.html` and `ar.css`.
+- Dutch and Arabic series pages come from `series.nl.json` and `series.ar.json` (keyed by slug, with an alt text and caption per photo). **A new series needs an entry in both, or the build fails.**
+- Hand-written pages per language: `site/<nl|ar>/index.html`, `privacy.html` and the events page (`site/nl/evenementen/`, `site/ar/events/`); they use `_partials/nav.<nl|ar>.html` and `footer.<nl|ar>.html`, and Arabic pages also `ar.css`.
+- The Dutch inquiry form keeps English option values, so the email it writes is in English apart from the visitor's own message.
 - `site/fonts/noto-naskh-arabic-400.woff2` is Noto Naskh Arabic (OFL, see `OFL.txt`) from @fontsource 5.3.1, cut to the Arabic block with `pyftsubset --unicodes="U+0600-06FF,U+200C-200F,U+061C,U+FD3E-FD3F" --layout-features='*' --flavor=woff2` (about 25 KB). Only Arabic pages load it.
 
 ## Operations
