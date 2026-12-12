@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yahia Raslan — Photographer in Rotterdam</title>
-<meta name="description" content="Street, travel, nature and concert photography by Yahia Raslan, based in Rotterdam. Available for portraits, events and editorial work.">
+<title>Photographer in Rotterdam: portraits, events, concerts | Yahia Raslan</title>
+<meta name="description" content="Yahia Raslan is a photographer in Rotterdam for portraits, events, concerts and street and travel work, in the Netherlands and abroad. See the series and ask for a quote.">
 <link rel="canonical" href="{{SITE_URL}}/">
-<meta property="og:title" content="Yahia Raslan — Photographer in Rotterdam">
+<meta property="og:title" content="Yahia Raslan, photographer in Rotterdam">
 <meta property="og:description" content="Street, travel, nature and concert photography. Available for hire.">
 <meta property="og:url" content="{{SITE_URL}}/">
 <meta property="og:image" content="{{SITE_URL}}/img/og.jpg">
@@ -18,16 +18,52 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "Yahia Raslan Photography",
-  "description": "Street, travel, night and concert photography. Portraits, events and editorial work in and around Rotterdam.",
-  "url": "{{SITE_URL}}/",
-  "image": "{{SITE_URL}}/img/og.jpg",
-  "email": "{{CONTACT_EMAIL}}",
-  "address": {"@type": "PostalAddress", "addressLocality": "Rotterdam", "addressCountry": "NL"},
-  "areaServed": ["Rotterdam", "Netherlands"],
-  "founder": {"@type": "Person", "name": "Yahia Raslan", "jobTitle": "Photographer"},
-  "sameAs": ["https://www.instagram.com/yayas_photo/"]
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "{{SITE_URL}}/#person",
+      "name": "Yahia Raslan",
+      "jobTitle": "Photographer",
+      "url": "{{SITE_URL}}/",
+      "image": "{{SITE_URL}}/img/yahia-960.jpg",
+      "homeLocation": {"@type": "City", "name": "Rotterdam"},
+      "knowsLanguage": ["en"],
+      "sameAs": ["https://www.instagram.com/yayas_photo/", "https://yahiaraslan.com", "https://www.linkedin.com/in/yahia-ahmed-604481ba/"]
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "{{SITE_URL}}/#service",
+      "name": "Yahia Raslan Photography",
+      "description": "Photographer in Rotterdam for portraits, events and concerts, street and editorial work, and travel photography, in the Netherlands and abroad.",
+      "url": "{{SITE_URL}}/",
+      "image": "{{SITE_URL}}/img/og.jpg",
+      "logo": "{{SITE_URL}}/img/yahia-480.jpg",
+      "email": "{{CONTACT_EMAIL}}",
+      "founder": {"@id": "{{SITE_URL}}/#person"},
+      "address": {"@type": "PostalAddress", "addressLocality": "Rotterdam", "addressCountry": "NL"},
+      "areaServed": [{"@type": "City", "name": "Rotterdam"}, {"@type": "Country", "name": "Netherlands"}],
+      "knowsAbout": ["Portrait photography", "Event photography", "Concert photography", "Street photography", "Travel photography"],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Photography services",
+        "itemListElement": [
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Portrait photography", "description": "Relaxed, natural-light portraits for personal use, profiles and creatives."}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Event and concert photography", "description": "Gigs, parties and launches, with candid, atmospheric coverage."}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Street and editorial photography", "description": "City stories and lifestyle imagery for brands, blogs and publications."}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Travel photography", "description": "Landscape and travel work for tourism, hospitality and print."}}
+        ]
+      },
+      "sameAs": ["https://www.instagram.com/yayas_photo/"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{SITE_URL}}/#website",
+      "url": "{{SITE_URL}}/",
+      "name": "Yahia Raslan Photography",
+      "publisher": {"@id": "{{SITE_URL}}/#person"},
+      "inLanguage": "en"
+    }
+  ]
 }
 </script>
 <!-- include head.html -->
@@ -140,7 +176,7 @@
       <h1>Quiet moments, <em>caught</em> in passing.</h1>
       <div>
         <p>Street, travel, night and concert photography by Yahia Raslan. Warm light, a lot of mood, and frames that feel like a memory more than a postcard.</p>
-        <p class="label">Rotterdam · available in NL and abroad</p>
+        <p class="label">Photographer in Rotterdam · available in NL and abroad</p>
       </div>
     </div>
   </div>

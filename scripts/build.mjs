@@ -29,6 +29,9 @@ const OG_PHOTO = 'dsc08812';
 const WIDTHS = [480, 960, 1600, 2400];
 const AVIF = { quality: 55, effort: 4 };
 const JPEG = { quality: 78, mozjpeg: true, progressive: true };
+// Written into every resized JPEG, so search engines and anyone who saves a photo
+// see who took it. Nothing else from the camera (and no location) is kept.
+const CREDIT = { IFD0: { Artist: 'Yahia Raslan', Copyright: `© Yahia Raslan. All rights reserved. ${'https://photography.yahiaraslan.com'}` } };
 
 async function newer(out, src) {
   if (!existsSync(out)) return false;
@@ -47,7 +50,7 @@ async function buildPhoto(name) {
       const out = path.join(IMG_OUT, `${name}-${w}.${ext}`);
       if (await newer(out, src)) continue;
       const img = sharp(src).rotate().resize({ width: w, withoutEnlargement: true });
-      await (ext === 'avif' ? img.avif(opts) : img.jpeg(opts)).toFile(out);
+      await (ext === 'avif' ? img.avif(opts) : img.jpeg(opts).withExif(CREDIT)).toFile(out);
     }
   }
 
@@ -57,7 +60,7 @@ async function buildPhoto(name) {
   const md = path.join(IMG_OUT, `${name}-md.jpg`);
   if (!(await newer(md, src))) {
     const box = long === meta.width ? { width: 1200 } : { height: 1200 };
-    await sharp(src).rotate().resize({ ...box, withoutEnlargement: true }).jpeg(JPEG).toFile(md);
+    await sharp(src).rotate().resize({ ...box, withoutEnlargement: true }).jpeg(JPEG).withExif(CREDIT).toFile(md);
   }
 
   return { name, width: meta.width, height: meta.height, widths };
@@ -164,11 +167,62 @@ function seriesPage(s, i, next, photos, template) {
     META: esc(`${s.meta} · ${s.photos.length} photos`), INTRO: esc(s.intro),
     PHOTOS: layout(s.photos, photos),
     NEXT_SLUG: next.slug, NEXT_TITLE: esc(next.title), NEXT_COVER: next.cover,
+    GENRE: esc(genre(s)), COVER_ALT: esc((s.photos.find(([n]) => n === s.cover) || s.photos[0])[1]),
+    JSONLD: seriesJsonLd(s, photos),
   };
   return template.replace(/%([A-Z_]+)%/g, (m, k) => {
     if (!(k in fill)) throw new Error(`series template: unknown %${k}%`);
     return fill[k];
   });
+}
+
+// "Street · October 2026" -> "street"; used in titles ("street photography").
+function genre(s) { return s.meta.split(' · ')[0].toLowerCase(); }
+
+// Structured data for a series page: breadcrumbs, plus the photos as an image
+// gallery with the photographer's credit on each image.
+function seriesJsonLd(s, photos) {
+  const url = `${SITE_URL}/series/${s.slug}/`;
+  const person = { '@id': `${SITE_URL}/#person` };
+  const big = (n) => photos[n].widths.at(-1);
+  const data = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Yahia Raslan Photography', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Series', item: `${SITE_URL}/#series` },
+          { '@type': 'ListItem', position: 3, name: s.title, item: url },
+        ],
+      },
+      {
+        '@type': 'ImageGallery',
+        '@id': `${url}#gallery`,
+        url,
+        name: s.title,
+        description: s.description,
+        genre: `${genre(s)} photography`,
+        author: { '@type': 'Person', '@id': person['@id'], name: 'Yahia Raslan', url: `${SITE_URL}/` },
+        primaryImageOfPage: { '@id': `${url}#${s.cover}` },
+        associatedMedia: s.photos.map(([n, alt, caption]) => ({
+          '@type': 'ImageObject',
+          '@id': `${url}#${n}`,
+          contentUrl: `${SITE_URL}/img/${n}-${big(n)}.jpg`,
+          thumbnailUrl: `${SITE_URL}/img/${n}-480.jpg`,
+          width: photos[n].width, height: photos[n].height,
+          name: caption || s.title,
+          description: alt,
+          creator: person,
+          creditText: 'Yahia Raslan',
+          copyrightNotice: '© Yahia Raslan',
+          copyrightHolder: person,
+        })),
+      },
+    ],
+  };
+  // "</" can't appear inside a <script> element.
+  return JSON.stringify(data).replace(/</g, '\\u003c');
 }
 
 // The series index on the homepage (<!-- series-cards -->): one row per series,
@@ -223,18 +277,23 @@ async function main() {
   }
   pages.splice(0, pages.length, ...out.map(([rel]) => rel));
 
-  // 5. sitemap.xml: index.html -> /, series/x/index.html -> /series/x/
+  // 5. sitemap.xml: index.html -> /, series/x/index.html -> /series/x/, with the
+  //    photos on each page listed as <image:image> so they can show in image search.
   const today = new Date().toISOString().slice(0, 10);
-  const urls = pages.filter((r) => !r.startsWith('404') && r !== 'privacy.html').sort()
-    .map((r) => `${SITE_URL}/${r.replace(/index\.html$/, '')}`);
+  const pageImages = (rel) => {
+    if (rel === 'index.html') return [OG_PHOTO, ...series.map((s) => s.cover), 'yahia'];
+    const s = series.find((x) => rel === `series/${x.slug}/index.html`);
+    return s ? s.photos.map(([n]) => n) : [];
+  };
+  const entries = pages.filter((r) => !r.startsWith('404') && r !== 'privacy.html').sort().map((r) => {
+    const imgs = [...new Set(pageImages(r))].filter((n) => photos[n])
+      .map((n) => `    <image:image><image:loc>${SITE_URL}/img/${n}-${photos[n].widths.at(-1)}.jpg</image:loc></image:image>\n`).join('');
+    return `  <url>\n    <loc>${SITE_URL}/${r.replace(/index\.html$/, '')}</loc>\n    <lastmod>${today}</lastmod>\n${imgs}  </url>\n`;
+  });
   await writeFile(
     path.join(DIST, 'sitemap.xml'),
-    `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-` +
-      urls.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>
-`).join('') + `</urlset>
-`
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n` +
+      entries.join('') + `</urlset>\n`
   );
 
   const files = await readdir(IMG_OUT);
