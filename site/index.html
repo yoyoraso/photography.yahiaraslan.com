@@ -68,6 +68,9 @@
 
   /* about */
   .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:var(--gap)}
+  .me{margin:0;align-self:start;max-width:420px}
+  .me img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--paper-2)}
+  .me figcaption{margin-top:10px}
   .about .text{font-size:clamp(20px,1.8vw,24px);line-height:1.55;max-width:34em}
   .about .text p{margin:0 0 .9em}
   .facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 48px;margin:28px 0 0;padding:0;list-style:none}
@@ -107,6 +110,7 @@
 
   @media (max-width:860px){
     .intro,.head,.about,.contact{grid-template-columns:1fr}
+    .me{max-width:360px}
     .head{row-gap:10px}
     .services li{grid-template-columns:2.4em minmax(0,1fr)}
     .services p{grid-column:2}
@@ -160,7 +164,10 @@
         <h2>Hi, I'm Yahia.</h2>
       </div>
       <div class="about">
-        <div></div>
+        <figure class="me">
+          <img data-photo="yahia" sizes="(min-width: 861px) 30vw, calc(100vw - 40px)" loading="lazy" decoding="async" alt="Yahia Raslan taking a self-portrait in a car's side mirror, holding a Sony camera and making a peace sign">
+          <figcaption class="label">Self-portrait</figcaption>
+        </figure>
         <div class="text">
           <p>I'm a photographer based in Rotterdam. I shoot what catches my eye: people at the Saturday market on Blaak, the Erasmus Bridge disappearing into the fog, Icelandic mountains mirrored in still water, city lights after dark, and the energy of a live show.</p>
           <p>I like natural light and warm tones. Whatever the job, I try to stay unobtrusive and catch the moment as it really happened.</p>
