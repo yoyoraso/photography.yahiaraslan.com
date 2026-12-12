@@ -99,6 +99,37 @@ async function walk(dir, base = dir) {
   return out;
 }
 
+// ---- Languages ----------------------------------------------------------------
+// English pages live at the root, Arabic ones under /ar/ with the same path, and
+// the events page also has a Dutch version. Every page links to its other
+// versions (hreflang) and the nav offers a switch.
+let OUTPUTS = new Set();
+const urlOf = (rel) => `/${rel.replace(/index\.html$/, '')}`;
+const langOf = (rel) => (rel.startsWith('ar/') ? 'ar' : rel.startsWith('nl/') ? 'nl' : 'en');
+
+function alternates(rel) {
+  if (rel.startsWith('404')) return null;
+  const en = rel.startsWith('nl/evenementen/') ? 'events/index.html' : rel.replace(/^ar\//, '');
+  const alt = { en, ar: `ar/${en}` };
+  if (en === 'events/index.html') alt.nl = 'nl/evenementen/index.html';
+  for (const r of Object.values(alt)) if (!OUTPUTS.has(r)) throw new Error(`${rel}: no ${r} to link to as another language`);
+  return alt;
+}
+
+function hreflangTags(rel) {
+  const alt = alternates(rel);
+  if (!alt) return '';
+  return Object.entries(alt).map(([l, r]) => `<link rel="alternate" hreflang="${l}" href="${SITE_URL}${urlOf(r)}">`).join('\n')
+    + `\n<link rel="alternate" hreflang="x-default" href="${SITE_URL}${urlOf(alt.en)}">`;
+}
+
+function langSwitch(rel) {
+  const alt = alternates(rel) || { en: 'index.html', ar: 'ar/index.html' };
+  return langOf(rel) === 'ar'
+    ? `<a href="${urlOf(alt.en)}" lang="en" hreflang="en" dir="ltr">English</a>`
+    : `<a href="${urlOf(alt.ar)}" lang="ar" hreflang="ar" dir="rtl">عربي</a>`;
+}
+
 // Turn a source page into the published one: partials, photos, placeholders.
 function render(html, rel, photos) {
   html = html.replace(/<!--\s*include\s+([\w.-]+)\s*-->/g, (m, name) => {
@@ -106,6 +137,7 @@ function render(html, rel, photos) {
     if (!existsSync(f)) throw new Error(`${rel}: missing partial _partials/${name}`);
     return readFileSync(f, 'utf8').trim();
   });
+  html = html.replace('<!-- hreflang -->', hreflangTags(rel)).replaceAll('<!-- lang-switch -->', langSwitch(rel));
   const missing = [];
   html = html.replace(/<img\b[^>]*\sdata-photo="([^"]+)"[^>]*>/g, (tag, name) => {
     const p = photos[name];
@@ -160,14 +192,35 @@ function layout(list, photos) {
   return out.join('\n');
 }
 
+// Words the generated series pages and cards need, per language.
+const WORDS = {
+  en: { prefix: '', no: 'No. ', photos: 'photos', home: 'Yahia Raslan Photography', series: 'Series' },
+  ar: { prefix: '/ar', no: 'رقم ', photos: 'صور', home: 'يحيى رسلان', series: 'المجموعات' },
+};
+
+// The Arabic version of a series: its text from series.ar.json, its photos from series.json.
+function localize(s, ar) {
+  const a = ar[s.slug];
+  if (!a) throw new Error(`series.ar.json: no Arabic text for series "${s.slug}"`);
+  for (const k of ['title', 'meta', 'genre', 'intro', 'description'])
+    if (!a[k]) throw new Error(`series.ar.json: "${s.slug}" has no ${k}`);
+  return {
+    ...s, lang: 'ar', title: a.title, meta: a.meta, genre: a.genre, intro: a.intro, description: a.description,
+    photos: s.photos.map(([n]) => {
+      if (!a.photos?.[n]) throw new Error(`series.ar.json: "${s.slug}" has no text for photo ${n}`);
+      return [n, ...a.photos[n]];
+    }),
+  };
+}
+
 function seriesPage(s, i, next, photos, template) {
   for (const [name] of s.photos) if (!photos[name]) throw new Error(`series ${s.slug}: unknown photo ${name}`);
   const fill = {
-    NUMBER: `No. ${String(i + 1).padStart(2, '0')}`, SLUG: s.slug, TITLE: esc(s.title), DESCRIPTION: esc(s.description), COVER: s.cover,
-    META: esc(`${s.meta} · ${s.photos.length} photos`), INTRO: esc(s.intro),
+    NUMBER: `${WORDS[s.lang].no}${String(i + 1).padStart(2, '0')}`, SLUG: s.slug, TITLE: esc(s.title), DESCRIPTION: esc(s.description), COVER: s.cover,
+    META: esc(`${s.meta} · ${s.photos.length} ${WORDS[s.lang].photos}`), INTRO: esc(s.intro),
     PHOTOS: layout(s.photos, photos),
     NEXT_SLUG: next.slug, NEXT_TITLE: esc(next.title), NEXT_COVER: next.cover,
-    GENRE: esc(genre(s)), COVER_ALT: esc((s.photos.find(([n]) => n === s.cover) || s.photos[0])[1]),
+    GENRE: esc(s.genre), COVER_ALT: esc((s.photos.find(([n]) => n === s.cover) || s.photos[0])[1]),
     JSONLD: seriesJsonLd(s, photos),
   };
   return template.replace(/%([A-Z_]+)%/g, (m, k) => {
@@ -177,12 +230,14 @@ function seriesPage(s, i, next, photos, template) {
 }
 
 // "Street · October 2026" -> "street"; used in titles ("street photography").
+// (Arabic series carry their own genre, e.g. "تصوير شارع".)
 function genre(s) { return s.meta.split(' · ')[0].toLowerCase(); }
 
 // Structured data for a series page: breadcrumbs, plus the photos as an image
 // gallery with the photographer's credit on each image.
 function seriesJsonLd(s, photos) {
-  const url = `${SITE_URL}/series/${s.slug}/`;
+  const W = WORDS[s.lang];
+  const url = `${SITE_URL}${W.prefix}/series/${s.slug}/`;
   const person = { '@id': `${SITE_URL}/#person` };
   const big = (n) => photos[n].widths.at(-1);
   const data = {
@@ -191,8 +246,8 @@ function seriesJsonLd(s, photos) {
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Yahia Raslan Photography', item: `${SITE_URL}/` },
-          { '@type': 'ListItem', position: 2, name: 'Series', item: `${SITE_URL}/#series` },
+          { '@type': 'ListItem', position: 1, name: W.home, item: `${SITE_URL}${W.prefix}/` },
+          { '@type': 'ListItem', position: 2, name: W.series, item: `${SITE_URL}${W.prefix}/#series` },
           { '@type': 'ListItem', position: 3, name: s.title, item: url },
         ],
       },
@@ -202,7 +257,8 @@ function seriesJsonLd(s, photos) {
         url,
         name: s.title,
         description: s.description,
-        genre: `${genre(s)} photography`,
+        genre: s.lang === 'en' ? `${s.genre} photography` : s.genre,
+        inLanguage: s.lang,
         author: { '@type': 'Person', '@id': person['@id'], name: 'Yahia Raslan', url: `${SITE_URL}/` },
         primaryImageOfPage: { '@id': `${url}#${s.cover}` },
         associatedMedia: s.photos.map(([n, alt, caption]) => ({
@@ -228,13 +284,14 @@ function seriesJsonLd(s, photos) {
 // The series index on the homepage (<!-- series-cards -->): one row per series,
 // with its frames as a small contact-sheet strip.
 function seriesCards(list) {
+  const W = WORDS[list[0]?.lang || 'en'];
   return list.map((s, i) => {
     const strip = s.photos.map(([name]) =>
       `<img data-photo="${name}" sizes="150px" loading="lazy" decoding="async" alt="">`).join('');
-    return `<li><a href="/series/${s.slug}/">
+    return `<li><a href="${W.prefix}/series/${s.slug}/">
           <span class="no">${String(i + 1).padStart(2, '0')}</span>
           <span class="t">${esc(s.title)}</span>
-          <span class="m">${esc(s.meta)} · ${s.photos.length} photos</span>
+          <span class="m">${esc(s.meta)} · ${s.photos.length} ${W.photos}</span>
           <span class="strip" aria-hidden="true">${strip}</span>
         </a></li>`;
   }).join('\n        ');
@@ -268,9 +325,20 @@ async function main() {
 
   // 4. Pages: the ones in site/, then one per series in series.json
   const { series } = JSON.parse(await readFile(path.join(ROOT, 'series.json'), 'utf8'));
-  const out = pages.map((rel) => [rel, readFileSync(path.join(SRC, rel), 'utf8').replace('<!-- series-cards -->', seriesCards(series))]);
-  const template = readFileSync(path.join(SRC, '_partials', 'series-page.html'), 'utf8');
-  series.forEach((s, i) => out.push([`series/${s.slug}/index.html`, seriesPage(s, i, series[(i + 1) % series.length], photos, template)]));
+  const { series: arText } = JSON.parse(await readFile(path.join(ROOT, 'series.ar.json'), 'utf8'));
+  const seriesBy = {
+    en: series.map((s) => ({ ...s, lang: 'en', genre: genre(s) })),
+    ar: series.map((s) => localize(s, arText)),
+  };
+  const out = pages.map((rel) => [rel, readFileSync(path.join(SRC, rel), 'utf8')
+    .replace('<!-- series-cards -->', () => seriesCards(seriesBy[langOf(rel) === 'ar' ? 'ar' : 'en']))]);
+  for (const [lang, file] of [['en', 'series-page.html'], ['ar', 'series-page.ar.html']]) {
+    const template = readFileSync(path.join(SRC, '_partials', file), 'utf8');
+    const list = seriesBy[lang];
+    list.forEach((s, i) => out.push([`${lang === 'en' ? '' : `${lang}/`}series/${s.slug}/index.html`,
+      seriesPage(s, i, list[(i + 1) % list.length], photos, template)]));
+  }
+  OUTPUTS = new Set(out.map(([rel]) => rel));
   for (const [rel, src] of out) {
     await mkdir(path.dirname(path.join(DIST, rel)), { recursive: true });
     await writeFile(path.join(DIST, rel), render(src, rel, photos));
@@ -280,13 +348,14 @@ async function main() {
   // 5. sitemap.xml: index.html -> /, series/x/index.html -> /series/x/, with the
   //    photos on each page listed as <image:image> so they can show in image search.
   const today = new Date().toISOString().slice(0, 10);
-  const pageImages = (rel) => {
+  const pageImages = (page) => {
+    const rel = page.replace(/^ar\//, '');
     if (rel === 'index.html') return [OG_PHOTO, ...series.map((s) => s.cover), 'yahia'];
     if (rel === 'events/index.html' || rel === 'nl/evenementen/index.html') return ['dsc00498'];
     const s = series.find((x) => rel === `series/${x.slug}/index.html`);
     return s ? s.photos.map(([n]) => n) : [];
   };
-  const entries = pages.filter((r) => !r.startsWith('404') && r !== 'privacy.html').sort().map((r) => {
+  const entries = pages.filter((r) => !r.startsWith('404') && !/(^|\/)privacy\.html$/.test(r)).sort().map((r) => {
     const imgs = [...new Set(pageImages(r))].filter((n) => photos[n])
       .map((n) => `    <image:image><image:loc>${SITE_URL}/img/${n}-${photos[n].widths.at(-1)}.jpg</image:loc></image:image>\n`).join('');
     return `  <url>\n    <loc>${SITE_URL}/${r.replace(/index\.html$/, '')}</loc>\n    <lastmod>${today}</lastmod>\n${imgs}  </url>\n`;

@@ -43,5 +43,7 @@ footer a:hover{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media (max-width:560px){
   body{font-size:17px}
-  .top ul{gap:16px;font-size:11px}
+  .top ul{gap:12px;font-size:11px;letter-spacing:.06em}
+  .brand{white-space:nowrap;font-size:20px}
+  header.top .wrap{gap:12px}
 }

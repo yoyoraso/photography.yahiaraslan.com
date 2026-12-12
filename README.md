@@ -41,6 +41,14 @@ The build fails if a referenced photo is missing.
 
 Series pages (`/series/<slug>/`) are generated from `series.json`: title, intro and photos in shooting order. The homepage cards come from the same file. Add an entry there to add a series.
 
+### Languages
+
+English pages are at the root and Arabic (Egyptian) versions live under `/ar/` with the same path; the events page also has a Dutch version at `/nl/evenementen/`. The build adds the `hreflang` links and the language switch in the nav.
+
+- Arabic series pages come from `series.ar.json` (keyed by slug, with an alt text and caption per photo). **A new series needs its Arabic entry too, or the build fails.**
+- Hand-written Arabic pages: `site/ar/index.html`, `site/ar/events/index.html`, `site/ar/privacy.html`; they use `_partials/nav.ar.html`, `footer.ar.html` and `ar.css`.
+- `site/fonts/noto-naskh-arabic-400.woff2` is Noto Naskh Arabic (OFL, see `OFL.txt`) from @fontsource 5.3.1, cut to the Arabic block with `pyftsubset --unicodes="U+0600-06FF,U+200C-200F,U+061C,U+FD3E-FD3F" --layout-features='*' --flavor=woff2` (about 25 KB). Only Arabic pages load it.
+
 ## Operations
 
 Put the server and key in `.deploy.env` (git-ignored):

@@ -1,0 +1,27 @@
+/* Arabic pages (/ar/...): right-to-left, with an Arabic serif.
+   The font is cut to the Arabic block, so Latin text keeps the usual serif. */
+@font-face{font-family:"Noto Naskh Arabic";src:url(/fonts/noto-naskh-arabic-400.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0600-06FF,U+200C-200F,U+061C,U+FD3E-FD3F}
+:root{
+  --serif:"Noto Naskh Arabic","Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --mono:"Noto Naskh Arabic",ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+/* Spacing out letters or capitalising breaks Arabic, so neither applies here. */
+html[lang=ar] *{letter-spacing:normal!important;text-transform:none!important}
+html[lang=ar] body{line-height:1.85}
+html[lang=ar] em{font-style:normal}
+/* Arabic needs more room than the Latin labels did. */
+html[lang=ar] .label,html[lang=ar] .index .m,html[lang=ar] .seq figcaption,html[lang=ar] footer .wrap{font-size:14px}
+html[lang=ar] .top ul{font-size:16px}
+@media (max-width:560px){ html[lang=ar] .top ul{font-size:14px} }
+html[lang=ar] .btn{font-size:16px;padding:13px 24px}
+html[lang=ar] .field label{font-size:14px}
+html[lang=ar] .err,html[lang=ar] .note{font-size:14px}
+html[lang=ar] .intro h1,html[lang=ar] .s-head h1{line-height:1.3}
+html[lang=ar] h2{line-height:1.4}
+html[lang=ar] .index .t{line-height:1.4}
+/* Mirror the arrows and movement. */
+html[lang=ar] .btn::after{content:"←"}
+@media (hover:hover){ html[lang=ar] .index a:hover .t{transform:translateX(-10px)} }
+html[lang=ar] .field select{background-position:left 0 center,left 6px center;padding-right:0;padding-left:24px}
+/* Email addresses and the like read left to right. */
+html[lang=ar] input[type=email],html[lang=ar] .ltr{direction:ltr;text-align:right}

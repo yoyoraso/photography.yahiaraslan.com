@@ -69,97 +69,7 @@
 <!-- include head.html -->
 <style>
 <!-- include base.css -->
-
-  /* opening: one photograph, framed like a plate in a book */
-  .plate{padding-top:clamp(8px,2vw,24px)}
-  .plate figure{margin:0}
-  .plate img{width:100%;height:min(76vh,820px);object-fit:cover;object-position:center 45%;background:var(--paper-2)}
-  .plate figcaption{display:flex;justify-content:space-between;gap:16px;margin-top:12px}
-  .plate figcaption a{text-decoration:none}
-  .plate figcaption a:hover{color:var(--ink)}
-  .intro{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:var(--gap);align-items:end;padding:clamp(56px,8vw,110px) 0 0}
-  .intro h1{font:400 clamp(44px,6.6vw,92px)/.98 var(--serif);letter-spacing:-.02em;margin:0}
-  .intro h1 em{font-style:italic;color:var(--accent)}
-  .intro p{margin:0 0 6px;max-width:38ch}
-  .intro .label{margin-top:22px}
-
-  section{padding-top:clamp(96px,12vw,170px)}
-  .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:var(--gap);align-items:baseline;border-top:1px solid var(--ink);padding-top:18px;margin-bottom:clamp(28px,4vw,48px)}
-
-  /* the series index: a table of contents with a contact sheet per row */
-  .index{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-  .index li{border-bottom:1px solid var(--line)}
-  .index a{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;column-gap:20px;row-gap:16px;align-items:baseline;padding:26px 0 28px;text-decoration:none}
-  .index .no{font:13px var(--mono);color:var(--accent)}
-  .index .t{font:400 clamp(28px,3.6vw,48px)/1.05 var(--serif);letter-spacing:-.01em;transition:transform .35s ease}
-  .index .m{font:12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right}
-  .strip{grid-column:2 / -1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
-  .strip::-webkit-scrollbar{display:none}
-  .strip img{height:96px;width:auto;max-width:none;flex:none;background:var(--paper-2);transition:filter .45s ease,opacity .45s ease}
-  @media (hover:hover){
-    .strip img{filter:grayscale(1);opacity:.78}
-    .index a:hover .strip img,.index a:focus-visible .strip img{filter:none;opacity:1}
-    .index a:hover .t{transform:translateX(10px);color:var(--accent)}
-  }
-
-  /* about */
-  .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:var(--gap)}
-  .me{margin:0;align-self:start;max-width:420px}
-  .me img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--paper-2)}
-  .me figcaption{margin-top:10px}
-  .about .text{font-size:clamp(20px,1.8vw,24px);line-height:1.55;max-width:34em}
-  .about .text p{margin:0 0 .9em}
-  .facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 48px;margin:28px 0 0;padding:0;list-style:none}
-  .facts strong{display:block;font:400 20px var(--serif);color:var(--ink);text-transform:none;letter-spacing:0}
-
-  /* commissions */
-  .services{list-style:none;margin:0 0 clamp(64px,8vw,110px);padding:0;border-top:1px solid var(--line)}
-  .services li{display:grid;grid-template-columns:3.2em minmax(0,1fr) minmax(0,1.4fr);gap:20px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
-  .services .no{font:13px var(--mono);color:var(--accent)}
-  .services h3{font:400 clamp(22px,2.2vw,28px)/1.2 var(--serif);margin:0}
-  .services p{margin:0;color:var(--muted)}
-
-  .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:var(--gap)}
-  .contact h2{margin-bottom:18px}
-  .contact .lead{margin:0 0 28px;max-width:34ch}
-  .direct{list-style:none;margin:0;padding:0;font:14px var(--mono)}
-  .direct li{padding:10px 0;border-top:1px solid var(--line)}
-  .direct a{text-decoration:none}
-  .direct a:hover{color:var(--accent)}
-
-  /* form: ruled lines, like a printed reply card */
-  .inquiry .row{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
-  .field{display:flex;flex-direction:column;margin-bottom:26px}
-  .field label{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
-  .field .opt{text-transform:none;letter-spacing:0}
-  .field input,.field select,.field textarea{font:18px var(--serif);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:8px 0;width:100%;appearance:none;-webkit-appearance:none}
-  .field select{background:linear-gradient(45deg,transparent 50%,var(--ink) 50%) right 6px center/6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,var(--ink) 50%) right 0 center/6px 6px no-repeat;padding-right:24px;cursor:pointer}
-  .field textarea{min-height:120px;resize:vertical;line-height:1.5}
-  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-bottom:2px solid var(--accent);padding-bottom:7px}
-  .field input::placeholder{color:#a39b90}
-  .err{display:none;font:12px var(--mono);color:var(--accent);margin-top:6px}
-  .field :user-invalid ~ .err,.tried .field :invalid ~ .err{display:block}
-  .field :user-invalid,.tried .field :invalid{border-bottom-color:var(--accent)}
-  .note{font:12px/1.6 var(--mono);color:var(--muted);margin:16px 0 0;max-width:48ch}
-  .status{margin:14px 0 0}
-  .status a{color:var(--accent)}
-
-  @media (max-width:860px){
-    .intro,.head,.about,.contact{grid-template-columns:1fr}
-    .me{max-width:360px}
-    .head{row-gap:10px}
-    .services li{grid-template-columns:2.4em minmax(0,1fr)}
-    .services p{grid-column:2}
-  }
-  @media (max-width:560px){
-    .plate img{height:62vh}
-    .index a{grid-template-columns:2.4em minmax(0,1fr);row-gap:10px}
-    .index .m{grid-column:2;text-align:left}
-    .strip{margin-top:6px}
-    .strip img{height:78px}
-    .inquiry .row{grid-template-columns:1fr}
-    .facts{grid-template-columns:1fr 1fr}
-  }
+<!-- include home.css -->
 </style>
 </head>
 <body>
@@ -210,7 +120,7 @@
           <ul class="facts label">
             <li><strong>Rotterdam</strong>Home base</li>
             <li><strong>NL &amp; abroad</strong>Available</li>
-            <li><strong>English</strong>Language</li>
+            <li><strong>English, Arabic</strong>Languages</li>
           </ul>
         </div>
       </div>
