@@ -225,7 +225,7 @@ async function main() {
 
   // 5. sitemap.xml: index.html -> /, series/x/index.html -> /series/x/
   const today = new Date().toISOString().slice(0, 10);
-  const urls = pages.filter((r) => !r.startsWith('404')).sort()
+  const urls = pages.filter((r) => !r.startsWith('404') && r !== 'privacy.html').sort()
     .map((r) => `${SITE_URL}/${r.replace(/index\.html$/, '')}`);
   await writeFile(
     path.join(DIST, 'sitemap.xml'),
