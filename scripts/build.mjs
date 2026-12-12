@@ -311,7 +311,8 @@ async function main() {
   const pages = [];
   for (const rel of await walk(SRC)) {
     if (rel.startsWith('_partials/')) continue;
-    if (rel.endsWith('.html')) { pages.push(rel); continue; }
+    // Search engine verification files (e.g. google<id>.html) are copied as they are.
+    if (rel.endsWith('.html') && !/^google[0-9a-f]+\.html$/.test(rel)) { pages.push(rel); continue; }
     await mkdir(path.dirname(path.join(DIST, rel)), { recursive: true });
     await copyFile(path.join(SRC, rel), path.join(DIST, rel));
   }
