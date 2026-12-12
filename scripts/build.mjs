@@ -282,6 +282,7 @@ async function main() {
   const today = new Date().toISOString().slice(0, 10);
   const pageImages = (rel) => {
     if (rel === 'index.html') return [OG_PHOTO, ...series.map((s) => s.cover), 'yahia'];
+    if (rel === 'events/index.html' || rel === 'nl/evenementen/index.html') return ['dsc00498'];
     const s = series.find((x) => rel === `series/${x.slug}/index.html`);
     return s ? s.photos.map(([n]) => n) : [];
   };
